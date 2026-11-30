@@ -1,4 +1,4 @@
-# DarkLoops Component Lab: Setup & Maintenance Tasks
+# DarkLup Component Lab: Setup & Maintenance Tasks
 
 This document serves as a reference for setting up, maintaining, and extending this design system repository.
 

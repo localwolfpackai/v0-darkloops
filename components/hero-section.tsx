@@ -1,10 +1,8 @@
-import { LupoCard } from "./lupo-card"
 import { LupoButton } from "./lupo-button"
-import { LupoChip } from "./lupo-chip"
 import { BlueprintTile } from "./blueprint-tile"
 import { LogoMark } from "./logo"
 import { AgentNote } from "./agent-note"
-import { heroContent, heroFeatures, heroStats } from "@/lib/content"
+import { heroContent, heroFeatures } from "@/lib/content"
 
 interface HeroSectionProps {
   onSectionChange?: (section: string) => void
@@ -50,11 +48,6 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
             </span>
           </div>
 
-          {/* Eyebrow micro-label */}
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-electric-primary/80">
-            {heroContent.eyebrow}
-          </p>
-
           <h1
             id="hero-heading"
             className="mb-5 text-balance font-display text-4xl leading-[1.1] text-white sm:text-5xl lg:text-6xl"
@@ -62,16 +55,9 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
             {heroContent.title}
           </h1>
 
-          <p className="mx-auto mb-7 max-w-xl text-balance text-base leading-relaxed text-white/70 sm:text-lg">
+          <p className="mx-auto mb-10 max-w-md text-balance text-base leading-relaxed text-white/60 sm:text-lg">
             {heroContent.description}
           </p>
-
-          {/* Dual-audience line: humans + AI agents */}
-          <div className="mb-9 flex flex-wrap items-center justify-center gap-2.5">
-            <LupoChip variant="electric" size="sm">{heroContent.audienceForHumans}</LupoChip>
-            <span aria-hidden="true" className="text-white/30">/</span>
-            <LupoChip variant="active" size="sm">{heroContent.audienceForAgents}</LupoChip>
-          </div>
 
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <LupoButton
@@ -124,18 +110,6 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
           })}
         </div>
       </section>
-
-      {/* Stats Section */}
-      <LupoCard variant="data" hover={false}>
-        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
-          {heroStats.map(({ value, label }) => (
-            <div key={label}>
-              <dd className="font-display text-3xl sm:text-4xl text-electric-primary tabular-nums">{value}</dd>
-              <dt className="text-sm text-white/50 mt-1">{label}</dt>
-            </div>
-          ))}
-        </dl>
-      </LupoCard>
     </div>
   )
 }

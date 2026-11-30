@@ -1,6 +1,6 @@
 # Design snapshots
 
-Reference screenshots of the DarkLoops component lab — kept here (not in the repo root) so the
+Reference screenshots of the DarkLup component lab — kept here (not in the repo root) so the
 root stays clean and these read as what they are: a visual record of the design.
 
 | File | What it shows |

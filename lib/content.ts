@@ -82,14 +82,9 @@ export interface HeroFeature {
 }
 
 export const heroContent = {
-  badge: "Design System",
-  eyebrow: "Built for humans. Readable by agents.",
   wordmark: "DarkLup",
-  title: "A design system your AI agent can actually read",
-  description:
-    "A calm, structured interface for people — and a clear surface an AI agent can read the moment it launches.",
-  audienceForHumans: "For humans",
-  audienceForAgents: "For AI agents",
+  title: "Built for humans. Readable by agents.",
+  description: "A calm dark design system with context an agent can read.",
   primaryCta: { label: "Browse Components", section: "components" as SectionId },
   secondaryCta: { label: "View Foundations", section: "colors" as SectionId },
 }
@@ -98,38 +93,31 @@ export const heroFeatures: HeroFeature[] = [
   {
     icon: Component,
     title: "Thoughtful Components",
-    description: "Carefully crafted UI building blocks that feel natural and work beautifully together.",
+    description: "Building blocks that work well together.",
     label: "Components",
     section: "components",
   },
   {
     icon: Palette,
     title: "Color and Type",
-    description: "A cohesive palette and typography system designed for clarity and visual harmony.",
+    description: "A focused palette and a clear type scale.",
     label: "Foundations",
     section: "colors",
   },
   {
     icon: Sparkles,
     title: "Subtle Motion",
-    description: "Gentle animations and transitions that guide without overwhelming.",
+    description: "Gentle animation that never distracts.",
     label: "Effects",
     section: "effects",
   },
   {
     icon: Users,
     title: "Made for Everyone",
-    description: "Accessible by default, responsive across all screens, and easy to customize.",
+    description: "Accessible, responsive and easy to adapt.",
     label: "Inclusive",
     section: "components",
   },
-]
-
-export const heroStats = [
-  { value: "15+", label: "Components" },
-  { value: "8", label: "Variants" },
-  { value: "4", label: "Effects" },
-  { value: "100%", label: "Accessible" },
 ]
 
 /* ------------------------------- Agent Notes ------------------------------ */
