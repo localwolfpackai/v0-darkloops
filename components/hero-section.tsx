@@ -55,7 +55,7 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
             {heroContent.title}
           </h1>
 
-          <p className="mx-auto mb-10 max-w-md text-balance text-base leading-relaxed text-foreground/60 sm:text-lg">
+          <p className="mx-auto mb-10 max-w-md text-balance text-base leading-relaxed text-foreground/65 sm:text-lg">
             {heroContent.description}
           </p>
 

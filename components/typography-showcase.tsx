@@ -24,7 +24,7 @@ export function TypographyShowcase() {
           {fontFamilies.map((font) => (
             <div key={font.sample} className="p-4 rounded-lg bg-foreground/[0.02] border border-foreground/[0.06]">
               <p className={cn("text-foreground text-lg", font.className)}>{font.sample}</p>
-              <p className="text-foreground/55 text-sm mt-1">{font.description}</p>
+              <p className="text-foreground/65 text-sm mt-1">{font.description}</p>
             </div>
           ))}
         </div>
@@ -40,7 +40,7 @@ export function TypographyShowcase() {
               className={index < headingScale.length - 1 ? "pb-4 border-b border-foreground/[0.06]" : ""}
             >
               <p className={cn("text-foreground", heading.className)}>{heading.sample}</p>
-              <p className="text-foreground/55 text-xs mt-2 font-mono">{heading.spec}</p>
+              <p className="text-foreground/65 text-xs mt-2 font-mono">{heading.spec}</p>
             </div>
           ))}
         </div>
@@ -65,7 +65,7 @@ export function TypographyShowcase() {
           {sampleLabels.map((label) => (
             <span
               key={label}
-              className="font-mono text-xs bg-foreground/[0.03] px-2.5 py-1 rounded-lg border border-foreground/[0.06] text-foreground/50"
+              className="font-mono text-xs bg-foreground/[0.03] px-2.5 py-1 rounded-lg border border-foreground/[0.06] text-foreground/65"
             >
               {label}
             </span>

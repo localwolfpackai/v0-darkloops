@@ -46,7 +46,7 @@ export function PromptLibrary() {
               "px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border",
               activeFilter === filter
                 ? "bg-electric-primary/15 text-electric-primary border-electric-primary/30"
-                : "bg-foreground/[0.03] text-foreground/55 border-foreground/10 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]",
+                : "bg-foreground/[0.03] text-foreground/65 border-foreground/10 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]",
             )}
           >
             {filter}
@@ -74,7 +74,7 @@ export function PromptLibrary() {
                     "shrink-0 flex items-center justify-center w-9 h-9 rounded-lg border transition-all duration-200",
                     isCopied
                       ? "bg-success/15 border-success/30 text-success"
-                      : "bg-foreground/[0.03] border-foreground/10 text-foreground/55 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]",
+                      : "bg-foreground/[0.03] border-foreground/10 text-foreground/65 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]",
                   )}
                 >
                   {isCopied ? (

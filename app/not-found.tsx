@@ -8,7 +8,7 @@ export default function NotFound() {
       <div className="text-center max-w-md w-full">
         {/* Code */}
         <div
-          className="font-display font-semibold text-electric-primary/80 mb-4 tabular-nums"
+          className="font-display font-semibold text-electric-primary mb-4 tabular-nums"
           style={{ fontSize: "clamp(4rem, 18vw, 7rem)", lineHeight: 1 }}
           aria-label={`Error ${notFoundContent.code}`}
         >
@@ -16,7 +16,7 @@ export default function NotFound() {
         </div>
 
         <h1 className="font-display text-2xl text-foreground mb-3">{notFoundContent.title}</h1>
-        <p className="text-foreground/50 text-base leading-relaxed mb-8 max-w-xs mx-auto">
+        <p className="text-foreground/65 text-base leading-relaxed mb-8 max-w-xs mx-auto">
           {notFoundContent.description}
         </p>
 

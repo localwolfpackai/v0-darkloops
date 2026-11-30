@@ -30,7 +30,7 @@ export function ComponentShowcase() {
 
         <div className="space-y-6">
           <section>
-            <h3 className="text-sm text-foreground/50 mb-3">Standard</h3>
+            <h3 className="text-sm text-foreground/65 mb-3">Standard</h3>
             <div className="flex flex-wrap gap-3">
               <LupoButton variant="primary">Primary</LupoButton>
               <LupoButton variant="secondary">Secondary</LupoButton>
@@ -39,7 +39,7 @@ export function ComponentShowcase() {
           </section>
 
           <section>
-            <h3 className="text-sm text-foreground/50 mb-3">With Loading States</h3>
+            <h3 className="text-sm text-foreground/65 mb-3">With Loading States</h3>
             <div className="flex flex-wrap gap-3">
               <LupoButton
                 variant="primary"
@@ -63,11 +63,11 @@ export function ComponentShowcase() {
                 Sync
               </LupoButton>
             </div>
-            <p className="text-foreground/55 text-xs mt-2">Click to preview loading state</p>
+            <p className="text-foreground/65 text-xs mt-2">Click to preview loading state</p>
           </section>
 
           <section>
-            <h3 className="text-sm text-foreground/50 mb-3">Specialty</h3>
+            <h3 className="text-sm text-foreground/65 mb-3">Specialty</h3>
             <div className="flex flex-wrap gap-3">
               <LupoButton variant="holographic">Shimmer</LupoButton>
               <LupoButton variant="neon">Gradient</LupoButton>
@@ -83,7 +83,7 @@ export function ComponentShowcase() {
           </section>
 
           <section>
-            <h3 className="text-sm text-foreground/50 mb-3">Sizes</h3>
+            <h3 className="text-sm text-foreground/65 mb-3">Sizes</h3>
             <div className="flex flex-wrap items-center gap-3">
               <LupoButton variant="primary" size="sm">Small</LupoButton>
               <LupoButton variant="primary" size="md">Medium</LupoButton>
@@ -100,32 +100,32 @@ export function ComponentShowcase() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <LupoCard variant="base" className="p-4">
             <h3 className="text-sm font-medium text-foreground mb-1">Default</h3>
-            <p className="text-foreground/50 text-sm">Simple container with subtle styling.</p>
+            <p className="text-foreground/65 text-sm">Simple container with subtle styling.</p>
           </LupoCard>
 
           <LupoCard variant="electric" className="p-4">
             <h3 className="text-sm font-medium text-foreground mb-1">Highlighted</h3>
-            <p className="text-foreground/50 text-sm">Draws attention to featured content.</p>
+            <p className="text-foreground/65 text-sm">Draws attention to featured content.</p>
           </LupoCard>
 
           <LupoCard variant="circuit" className="p-4">
             <h3 className="text-sm font-medium text-foreground mb-1">Technical</h3>
-            <p className="text-foreground/50 text-sm">Grid pattern for data or code.</p>
+            <p className="text-foreground/65 text-sm">Grid pattern for data or code.</p>
           </LupoCard>
 
           <LupoCard variant="holographic" className="p-4">
             <h3 className="text-sm font-medium text-foreground mb-1">Premium</h3>
-            <p className="text-foreground/50 text-sm">Shimmer effect for special items.</p>
+            <p className="text-foreground/65 text-sm">Shimmer effect for special items.</p>
           </LupoCard>
 
           <LupoCard variant="data" className="p-4">
             <h3 className="text-sm font-medium text-foreground mb-1">Data</h3>
-            <p className="text-foreground/50 text-sm">Dot matrix for metrics display.</p>
+            <p className="text-foreground/65 text-sm">Dot matrix for metrics display.</p>
           </LupoCard>
 
           <LupoCard variant="status" status="active" className="p-4">
             <h3 className="text-sm font-medium text-foreground mb-1">Status</h3>
-            <p className="text-foreground/50 text-sm">Left border indicates state.</p>
+            <p className="text-foreground/65 text-sm">Left border indicates state.</p>
           </LupoCard>
         </div>
       </LupoCard>
@@ -136,7 +136,7 @@ export function ComponentShowcase() {
 
         <div className="space-y-4">
           <section>
-            <h3 className="text-sm text-foreground/50 mb-3">Variants</h3>
+            <h3 className="text-sm text-foreground/65 mb-3">Variants</h3>
             <div className="flex flex-wrap gap-2">
               <LupoChip>Default</LupoChip>
               <LupoChip variant="active">Active</LupoChip>
@@ -148,7 +148,7 @@ export function ComponentShowcase() {
           </section>
 
           <section>
-            <h3 className="text-sm text-foreground/50 mb-3">Sizes</h3>
+            <h3 className="text-sm text-foreground/65 mb-3">Sizes</h3>
             <div className="flex flex-wrap items-center gap-2">
               <LupoChip size="sm">Small</LupoChip>
               <LupoChip size="md">Medium</LupoChip>

@@ -24,9 +24,18 @@ These are the exact commands used to verify each change. Run them before opening
 | Lint | `pnpm lint` |
 | Production build | `pnpm build` |
 | Strip trailing whitespace | `grep -rlE "[[:space:]]+$" app components lib --include=*.ts --include=*.tsx --include=*.css \| xargs sed -i -E 's/[[:space:]]+$//'` |
+| WCAG 2.2 AA contrast, per page and theme | `agent-browser eval "$(cat scripts/contrast-audit.js)"` |
 | robots, sitemap and OG respond | `curl -s localhost:3000/robots.txt`, `curl -s localhost:3000/sitemap.xml`, `curl -sI localhost:3000/opengraph-image` |
 
 Visual checks were done in both themes at 1192px and 390px wide. To force a theme, run `localStorage.setItem('theme', 'light')` (or `'dark'`) in the browser console and reload.
+
+### Contrast audit
+
+`scripts/contrast-audit.js` runs in the browser and checks every visible text node and placeholder against WCAG 2.2 AA: 4.5:1 for normal text, 3:1 for large text. Open each page and each home tab (`/#components`, `/#colors`, and so on) in both themes, then run it. It reports `failed: 0` when the page passes.
+
+- Disabled controls are exempt under WCAG 1.4.3 and are skipped.
+- Text over a gradient or image cannot be measured. It is listed under `unverified` and needs a manual check.
+- Last run: 0 failures across all 8 home tabs, `/compare` and `/getting-started`, in light and dark.
 
 ## Theming
 

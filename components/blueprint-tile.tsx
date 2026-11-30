@@ -40,11 +40,11 @@ export function BlueprintTile({ icon, title, description, label, className, ...p
       {/* Content */}
       <div className="relative z-10">
         <h3 className="font-display text-base font-semibold text-foreground mb-2 leading-snug">{title}</h3>
-        <p className="text-foreground/60 text-sm mb-4 leading-relaxed">{description}</p>
+        <p className="text-foreground/65 text-sm mb-4 leading-relaxed">{description}</p>
 
         {/* Technical label */}
         {label && (
-          <div className="font-mono text-xs text-foreground/50 bg-background/30 px-2 py-1 rounded-lg border border-foreground/10 inline-block tracking-wide">
+          <div className="font-mono text-xs text-foreground/65 bg-background/30 px-2 py-1 rounded-lg border border-foreground/10 inline-block tracking-wide">
             {label}
           </div>
         )}

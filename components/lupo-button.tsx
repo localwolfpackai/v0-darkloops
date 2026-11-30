@@ -58,7 +58,7 @@ export function LupoButton({
     secondary:
       "bg-background/40 border border-foreground/20 text-foreground hover:border-foreground/40 hover:bg-background/60 hover:scale-[1.02]",
     electric:
-      "bg-electric-primary text-foreground blue-glow hover:scale-[1.02] hover:brightness-110",
+      "bg-electric-primary text-on-electric blue-glow hover:scale-[1.02] hover:brightness-110",
     neon:
       "electric-gradient neon-glow border border-foreground/30 text-background-dark hover:scale-[1.02]",
     blueprint:
@@ -66,8 +66,8 @@ export function LupoButton({
     holographic:
       "bg-background/30 border border-foreground/20 text-foreground hover:bg-background/50 hover:scale-[1.02] relative overflow-hidden",
     power: isActive
-      ? "bg-electric-primary text-foreground blue-glow hover:scale-[1.02]"
-      : "bg-transparent border border-foreground/20 text-foreground/60 hover:border-foreground/40 hover:text-foreground/80 hover:scale-[1.02]",
+      ? "bg-electric-primary text-on-electric blue-glow hover:scale-[1.02]"
+      : "bg-transparent border border-foreground/20 text-foreground/65 hover:border-foreground/40 hover:text-foreground/80 hover:scale-[1.02]",
   }
 
   return (

@@ -11,11 +11,12 @@
   /* Brand constants (same in both themes) */
   --background-dark: #0b0b0b;
   --accent-blue: #45a3ff;
-  --electric-secondary: #6b7fff;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --error: #ef4444;
-  --info: #3b82f6;
+  /* Light-theme text accents, darkened so they keep 4.5:1 on tinted surfaces */
+  --electric-secondary: #4350c8;
+  --success: #065f46;
+  --warning: #92400e;
+  --error: #b91c1c;
+  --info: #1d4ed8;
   --metallic-gradient: linear-gradient(180deg, #ffffff 0%, #dde1e6 25%, #bfc6cd 75%, #ffffff 100%);
   --neon-gradient: linear-gradient(135deg, #8a47e8 0%, #c73b3b 100%);
   --electric-blue-gradient: linear-gradient(135deg, #45a3ff 0%, #6b7fff 100%);
@@ -25,7 +26,7 @@
   --text-secondary: rgba(11, 11, 11, 0.7);
   --text-muted: rgba(11, 11, 11, 0.62);
   --border-line: rgba(11, 11, 11, 0.1);
-  --electric-primary: #0b66c8; /* darker blue so text keeps 4.5:1 on light surfaces */
+  --electric-primary: #0a58b3;
   --on-electric: #ffffff;
 
   --shadow-electric-glow: 0 0 0 1px rgba(11, 102, 200, 0.18), 0 8px 28px -8px rgba(11, 102, 200, 0.25);
@@ -82,7 +83,12 @@
   --text-muted: rgba(255, 255, 255, 0.55);
   --border-line: rgba(255, 255, 255, 0.05);
   --electric-primary: #45a3ff;
+  --electric-secondary: #6b7fff;
   --on-electric: #07111c;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
 
   --shadow-electric-glow: 0 0 0 1px rgba(69, 163, 255, 0.18), 0 8px 28px -8px rgba(69, 163, 255, 0.35);
   --shadow-blue-glow: 0 0 0 1px rgba(69, 163, 255, 0.22), 0 10px 30px -10px rgba(69, 163, 255, 0.45);

@@ -58,14 +58,14 @@ export function AgentNote({ section }: { section: keyof typeof agentNotes }) {
 
       <div className="flex flex-col gap-3 rounded-lg border border-foreground/[0.07] bg-background/30 p-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-foreground/40">Spec</span>
+          <span className="font-mono text-xs uppercase tracking-wider text-foreground/65">Spec</span>
           <CopyButton label="Copy spec" copied={copied === "spec"} onClick={() => copy("spec", specText)} />
         </div>
         <dl className="flex flex-col gap-1.5 font-mono text-xs leading-relaxed">
           {note.usage.map((fact) => (
             <div key={fact.key} className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="shrink-0 text-electric-primary/80">{fact.key}:</dt>
-              <dd className="break-words text-foreground/60">{fact.value}</dd>
+              <dt className="shrink-0 text-electric-primary">{fact.key}:</dt>
+              <dd className="break-words text-foreground/65">{fact.value}</dd>
             </div>
           ))}
         </dl>
@@ -94,7 +94,7 @@ function CopyButton({ label, copied, onClick }: { label: string; copied: boolean
         "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs transition-colors",
         copied
           ? "border-success/40 bg-success/15 text-success"
-          : "border-electric-primary/20 bg-electric-primary/[0.06] text-electric-primary/80 hover:border-electric-primary/40 hover:bg-electric-primary/10 hover:text-electric-primary",
+          : "border-electric-primary/20 bg-electric-primary/[0.06] text-electric-primary hover:border-electric-primary/40 hover:bg-electric-primary/10 hover:text-electric-primary",
       )}
     >
       <Icon className="size-3.5" aria-hidden="true" />
