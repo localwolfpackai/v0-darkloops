@@ -54,18 +54,18 @@ export function AgentNote({ section }: { section: keyof typeof agentNotes }) {
         )}
       </div>
 
-      <p className="text-sm leading-relaxed text-white/75 text-pretty">{note.directive}</p>
+      <p className="text-sm leading-relaxed text-foreground/75 text-pretty">{note.directive}</p>
 
-      <div className="flex flex-col gap-3 rounded-lg border border-white/[0.07] bg-black/30 p-4">
+      <div className="flex flex-col gap-3 rounded-lg border border-foreground/[0.07] bg-background/30 p-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">Spec</span>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-foreground/40">Spec</span>
           <CopyButton label="Copy spec" copied={copied === "spec"} onClick={() => copy("spec", specText)} />
         </div>
         <dl className="flex flex-col gap-1.5 font-mono text-xs leading-relaxed">
           {note.usage.map((fact) => (
             <div key={fact.key} className="flex flex-col sm:flex-row sm:gap-2">
               <dt className="shrink-0 text-electric-primary/80">{fact.key}:</dt>
-              <dd className="break-words text-white/60">{fact.value}</dd>
+              <dd className="break-words text-foreground/60">{fact.value}</dd>
             </div>
           ))}
         </dl>

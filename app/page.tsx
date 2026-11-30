@@ -56,10 +56,10 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-background-dark">
+    <div className="min-h-screen bg-background">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-electric-primary focus:text-background-dark focus:rounded-lg focus:font-medium focus:text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-electric-primary focus:text-on-electric focus:rounded-lg focus:font-medium focus:text-sm"
       >
         Skip to content
       </a>
@@ -81,20 +81,20 @@ export default function HomePage() {
         {activeSection === "creative" && <CreativeSpace />}
       </main>
 
-      <footer className="border-t border-white/[0.05] mt-16">
+      <footer className="border-t border-foreground/[0.05] mt-16">
         <div className="max-w-[1008px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
           {/* DevTools AI project note */}
-          <p className="mb-16 max-w-2xl rounded-r-md border-l-2 border-[#38bdf8] bg-white/[0.02] px-4 py-3 font-mono text-xs leading-relaxed text-white/45 text-pretty">
+          <p className="mb-16 max-w-2xl rounded-r-md border-l-2 border-[#38bdf8] bg-foreground/[0.02] px-4 py-3 font-mono text-xs leading-relaxed text-foreground/45 text-pretty">
             Project Note: {siteConfig.devToolsNote}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/40">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-foreground/40">
             <span>{siteConfig.fullName}</span>
             <div className="flex items-center gap-4">
               <a
                 href={siteConfig.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-white/40 hover:text-electric-primary transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 text-foreground/40 hover:text-electric-primary transition-colors duration-200"
               >
                 <Github className="w-4 h-4" aria-hidden="true" />
                 <span>GitHub</span>

@@ -54,20 +54,20 @@ export function LupoButton({
 
   const variantClasses = {
     primary:
-      "electric-blue-gradient border border-white/20 text-background-dark hover:shadow-lg hover:scale-[1.02] blue-glow",
+      "electric-blue-gradient border border-foreground/20 text-background-dark hover:shadow-lg hover:scale-[1.02] blue-glow",
     secondary:
-      "bg-black/40 border border-white/20 text-white hover:border-white/40 hover:bg-black/60 hover:scale-[1.02]",
+      "bg-background/40 border border-foreground/20 text-foreground hover:border-foreground/40 hover:bg-background/60 hover:scale-[1.02]",
     electric:
-      "bg-electric-primary text-white blue-glow hover:scale-[1.02] hover:brightness-110",
+      "bg-electric-primary text-foreground blue-glow hover:scale-[1.02] hover:brightness-110",
     neon:
-      "electric-gradient neon-glow border border-white/30 text-background-dark hover:scale-[1.02]",
+      "electric-gradient neon-glow border border-foreground/30 text-background-dark hover:scale-[1.02]",
     blueprint:
-      "bg-transparent border border-dashed border-white/25 text-white/80 hover:border-white/60 hover:text-white hover:scale-[1.02] relative",
+      "bg-transparent border border-dashed border-foreground/25 text-foreground/80 hover:border-foreground/60 hover:text-foreground hover:scale-[1.02] relative",
     holographic:
-      "bg-black/30 border border-white/20 text-white hover:bg-black/50 hover:scale-[1.02] relative overflow-hidden",
+      "bg-background/30 border border-foreground/20 text-foreground hover:bg-background/50 hover:scale-[1.02] relative overflow-hidden",
     power: isActive
-      ? "bg-electric-primary text-white blue-glow hover:scale-[1.02]"
-      : "bg-transparent border border-white/20 text-white/60 hover:border-white/40 hover:text-white/80 hover:scale-[1.02]",
+      ? "bg-electric-primary text-foreground blue-glow hover:scale-[1.02]"
+      : "bg-transparent border border-foreground/20 text-foreground/60 hover:border-foreground/40 hover:text-foreground/80 hover:scale-[1.02]",
   }
 
   return (
@@ -79,7 +79,7 @@ export function LupoButton({
     >
       {/* Shimmer effect */}
       {variant === "holographic" && (
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/10 to-transparent animate-shimmer pointer-events-none" aria-hidden="true" />
       )}
 
       {/* Loading spinner */}

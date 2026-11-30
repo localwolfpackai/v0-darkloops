@@ -14,7 +14,7 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
       {/* Cinematic Hero Header */}
       <section
         aria-labelledby="hero-heading"
-        className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-[#070707] px-6 py-16 sm:py-20 text-center"
+        className="relative isolate overflow-hidden rounded-2xl border border-foreground/10 bg-background px-6 py-16 sm:py-20 text-center"
       >
         {/* Layered cinematic lighting — decorative */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -27,8 +27,8 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
             className="absolute inset-0 opacity-[0.05]"
             style={{
               backgroundImage: `
-                linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px),
-                linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)
+                linear-gradient(90deg, color-mix(in oklab, var(--foreground) 25%, transparent) 1px, transparent 1px),
+                linear-gradient(color-mix(in oklab, var(--foreground) 25%, transparent) 1px, transparent 1px)
               `,
               backgroundSize: "44px 44px",
               maskImage: "radial-gradient(ellipse at center, black 35%, transparent 80%)",
@@ -36,26 +36,26 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
             }}
           />
           {/* Vignette to deepen the edges */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.7)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,color-mix(in_oklab,var(--background)_75%,transparent)_100%)]" />
         </div>
 
         <div className="mx-auto max-w-3xl">
           {/* Brand lockup: logo + wordmark sit together as one unit */}
           <div className="mb-6 inline-flex items-center gap-2.5">
             <LogoMark className="h-9 w-9 drop-shadow-[0_0_24px_rgba(69,163,255,0.45)]" />
-            <span className="font-display text-xl font-semibold tracking-tight text-white">
+            <span className="font-display text-xl font-semibold tracking-tight text-foreground">
               {heroContent.wordmark}
             </span>
           </div>
 
           <h1
             id="hero-heading"
-            className="mb-5 text-balance font-display text-4xl leading-[1.1] text-white sm:text-5xl lg:text-6xl"
+            className="mb-5 text-balance font-display text-4xl leading-[1.1] text-foreground sm:text-5xl lg:text-6xl"
           >
             {heroContent.title}
           </h1>
 
-          <p className="mx-auto mb-10 max-w-md text-balance text-base leading-relaxed text-white/60 sm:text-lg">
+          <p className="mx-auto mb-10 max-w-md text-balance text-base leading-relaxed text-foreground/60 sm:text-lg">
             {heroContent.description}
           </p>
 

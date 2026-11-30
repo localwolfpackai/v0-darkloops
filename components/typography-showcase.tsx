@@ -19,12 +19,12 @@ export function TypographyShowcase() {
 
       {/* Font Families */}
       <LupoCard variant="base" hover={false}>
-        <h2 className="font-display text-lg text-white mb-5">Font Families</h2>
+        <h2 className="font-display text-lg text-foreground mb-5">Font Families</h2>
         <div className="space-y-4">
           {fontFamilies.map((font) => (
-            <div key={font.sample} className="p-4 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-              <p className={cn("text-white text-lg", font.className)}>{font.sample}</p>
-              <p className="text-white/55 text-sm mt-1">{font.description}</p>
+            <div key={font.sample} className="p-4 rounded-lg bg-foreground/[0.02] border border-foreground/[0.06]">
+              <p className={cn("text-foreground text-lg", font.className)}>{font.sample}</p>
+              <p className="text-foreground/55 text-sm mt-1">{font.description}</p>
             </div>
           ))}
         </div>
@@ -32,15 +32,15 @@ export function TypographyShowcase() {
 
       {/* Headings */}
       <LupoCard variant="base" hover={false}>
-        <h2 className="font-display text-lg text-white mb-5">Headings</h2>
+        <h2 className="font-display text-lg text-foreground mb-5">Headings</h2>
         <div className="space-y-4">
           {headingScale.map((heading, index) => (
             <div
               key={heading.sample}
-              className={index < headingScale.length - 1 ? "pb-4 border-b border-white/[0.06]" : ""}
+              className={index < headingScale.length - 1 ? "pb-4 border-b border-foreground/[0.06]" : ""}
             >
-              <p className={cn("text-white", heading.className)}>{heading.sample}</p>
-              <p className="text-white/55 text-xs mt-2 font-mono">{heading.spec}</p>
+              <p className={cn("text-foreground", heading.className)}>{heading.sample}</p>
+              <p className="text-foreground/55 text-xs mt-2 font-mono">{heading.spec}</p>
             </div>
           ))}
         </div>
@@ -48,7 +48,7 @@ export function TypographyShowcase() {
 
       {/* Body Text */}
       <LupoCard variant="base" hover={false}>
-        <h2 className="font-display text-lg text-white mb-5">Body Text</h2>
+        <h2 className="font-display text-lg text-foreground mb-5">Body Text</h2>
         <div className="space-y-4">
           {bodyTextSamples.map((sample) => (
             <p key={sample.text} className={cn("leading-relaxed", sample.className)}>
@@ -60,12 +60,12 @@ export function TypographyShowcase() {
 
       {/* Labels */}
       <LupoCard variant="base" hover={false}>
-        <h2 className="font-display text-lg text-white mb-5">Labels</h2>
+        <h2 className="font-display text-lg text-foreground mb-5">Labels</h2>
         <div className="flex flex-wrap gap-2">
           {sampleLabels.map((label) => (
             <span
               key={label}
-              className="font-mono text-xs bg-white/[0.03] px-2.5 py-1 rounded-lg border border-white/[0.06] text-white/50"
+              className="font-mono text-xs bg-foreground/[0.03] px-2.5 py-1 rounded-lg border border-foreground/[0.06] text-foreground/50"
             >
               {label}
             </span>

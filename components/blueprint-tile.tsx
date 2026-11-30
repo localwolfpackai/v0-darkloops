@@ -12,7 +12,7 @@ export function BlueprintTile({ icon, title, description, label, className, ...p
   return (
     <div
       className={cn(
-        "relative p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-white/10 card-shadow hover:scale-[1.02] hover:border-white/20 hover:shadow-hover transition-all duration-200 ease-in-out cursor-pointer group",
+        "relative p-6 rounded-xl bg-background/40 backdrop-blur-sm border border-foreground/10 card-shadow hover:scale-[1.02] hover:border-foreground/20 hover:shadow-hover transition-all duration-200 ease-in-out cursor-pointer group",
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ export function BlueprintTile({ icon, title, description, label, className, ...p
         aria-hidden="true"
         className="absolute inset-0 rounded-xl opacity-[0.04] group-hover:opacity-[0.07] transition-opacity duration-200 pointer-events-none"
         style={{
-          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(circle, color-mix(in oklab, var(--foreground) 40%, transparent) 1px, transparent 1px)",
           backgroundSize: "16px 16px",
         }}
       />
@@ -39,12 +39,12 @@ export function BlueprintTile({ icon, title, description, label, className, ...p
 
       {/* Content */}
       <div className="relative z-10">
-        <h3 className="font-display text-base font-semibold text-white mb-2 leading-snug">{title}</h3>
-        <p className="text-white/60 text-sm mb-4 leading-relaxed">{description}</p>
+        <h3 className="font-display text-base font-semibold text-foreground mb-2 leading-snug">{title}</h3>
+        <p className="text-foreground/60 text-sm mb-4 leading-relaxed">{description}</p>
 
         {/* Technical label */}
         {label && (
-          <div className="font-mono text-xs text-white/50 bg-black/30 px-2 py-1 rounded-lg border border-white/10 inline-block tracking-wide">
+          <div className="font-mono text-xs text-foreground/50 bg-background/30 px-2 py-1 rounded-lg border border-foreground/10 inline-block tracking-wide">
             {label}
           </div>
         )}

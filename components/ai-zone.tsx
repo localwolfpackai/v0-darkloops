@@ -101,13 +101,13 @@ export function AIZone() {
                     className={cn(
                       "max-w-xs sm:max-w-sm px-4 py-3 rounded-2xl text-sm leading-relaxed",
                       message.type === "user"
-                        ? "bg-electric-primary/15 text-white border border-electric-primary/25 rounded-br-lg"
-                        : "bg-white/[0.04] text-white/90 border border-white/10 rounded-bl-lg",
+                        ? "bg-electric-primary/15 text-foreground border border-electric-primary/25 rounded-br-lg"
+                        : "bg-foreground/[0.04] text-foreground/90 border border-foreground/10 rounded-bl-lg",
                     )}
                   >
                     <p>{message.content}</p>
                     <time
-                      className="text-xs text-white/55 mt-2 block"
+                      className="text-xs text-foreground/55 mt-2 block"
                       dateTime={message.timestamp.toISOString()}
                     >
                       {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -118,12 +118,12 @@ export function AIZone() {
 
               {isTyping && (
                 <div className="flex justify-start" aria-live="polite">
-                  <div className="bg-white/[0.04] border border-white/10 px-4 py-3 rounded-2xl rounded-bl-lg">
+                  <div className="bg-foreground/[0.04] border border-foreground/10 px-4 py-3 rounded-2xl rounded-bl-lg">
                     <div className="flex items-center gap-1.5">
                       {[0, 1, 2].map((i) => (
                         <div
                           key={i}
-                          className="w-1.5 h-1.5 bg-white/40 rounded-full animate-pulse"
+                          className="w-1.5 h-1.5 bg-foreground/40 rounded-full animate-pulse"
                           style={{ animationDelay: `${i * 150}ms` }}
                           aria-hidden="true"
                         />
@@ -138,7 +138,7 @@ export function AIZone() {
             </div>
 
             {/* Input */}
-            <div className="flex gap-2 pt-3 border-t border-white/[0.07]">
+            <div className="flex gap-2 pt-3 border-t border-foreground/[0.07]">
               <label htmlFor="chat-input" className="sr-only">
                 Type your message
               </label>
@@ -152,7 +152,7 @@ export function AIZone() {
                 placeholder={assistantContent.placeholder}
                 disabled={isTyping}
                 autoComplete="off"
-                className="flex-1 bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/50 focus:outline-none focus:border-electric-primary/50 focus:bg-white/[0.05] transition-all duration-200 disabled:opacity-50"
+                className="flex-1 bg-foreground/[0.03] border border-foreground/10 rounded-xl px-4 py-3 text-foreground text-sm placeholder-foreground/50 focus:outline-none focus:border-electric-primary/50 focus:bg-foreground/[0.05] transition-all duration-200 disabled:opacity-50"
               />
               <LupoButton
                 variant="primary"
@@ -171,7 +171,7 @@ export function AIZone() {
       </div>
 
       {/* Helper text */}
-      <p className="text-center text-white/55 text-sm max-w-md mx-auto">
+      <p className="text-center text-foreground/55 text-sm max-w-md mx-auto">
         {assistantContent.helperText}
       </p>
     </div>

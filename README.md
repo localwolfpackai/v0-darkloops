@@ -22,7 +22,9 @@ Designed and built by Anthony Lupo ([Lupo Studios](https://github.com/localwolfp
 
 - **Framework**: Next.js 14 (App Router), React 19, TypeScript
 - **Styling**: Tailwind v4, with the design tokens as CSS variables in `app/globals.css`
+- **Theming**: light and dark with `next-themes`; dark is the default, the nav toggle and system preference are honoured
 - **Primitives**: shadcn and Radix in `components/ui/`, brand components (`lupo-button`, `lupo-card`, `lupo-chip`) in `components/`
+- **SEO**: generated `sitemap.xml`, `robots.txt`, OG card and favicon, all from `app/`
 - **Hosting**: Vercel, with Vercel Analytics
 
 ## Run it
@@ -42,6 +44,10 @@ Then open http://localhost:3000.
 Checks before pushing:
 
 ```bash
+npx tsc --noEmit -p .
+```
+
+```bash
 pnpm lint
 ```
 
@@ -49,14 +55,23 @@ pnpm lint
 pnpm build
 ```
 
+The build ignores type and lint errors, so run the type check yourself.
+
 ## Where things live
 
 ```
-app/            pages: home, /compare, /getting-started
+app/            pages, layout, sitemap, robots, OG card, favicon
 components/     brand components and the showcase sections
 components/ui/  shadcn and Radix primitives
-lib/            site copy and helpers
+lib/            site copy (content.ts) and the canonical URL (site.ts)
+public/         logos, favicons and static images
 design/         screenshots, including the hero before and after
 ```
 
-The repo stays in sync with its v0 project, so changes made in v0 land here automatically. Earlier design snapshots are in [`design/`](design/).
+## Docs
+
+- [AGENTS.md](AGENTS.md): rules and commands for AI coding agents
+- [SETUP_AND_MAINTENANCE.md](SETUP_AND_MAINTENANCE.md): checks, theming, SEO files, image inventory and how to reuse this in another project
+- [design/README.md](design/README.md): earlier design snapshots
+
+The repo stays in sync with its v0 project, so changes made in v0 land here on a branch.
