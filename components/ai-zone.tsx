@@ -39,6 +39,12 @@ export function AIZone() {
     log.scrollTo({ top: log.scrollHeight, behavior: "smooth" })
   }, [messages, isTyping])
 
+  // Refocus once the input is enabled again, without scrolling the page.
+  useEffect(() => {
+    if (isTyping || messages.length < 2) return
+    inputRef.current?.focus({ preventScroll: true })
+  }, [isTyping, messages.length])
+
   const handleSend = useCallback(async () => {
     const trimmed = input.trim()
     if (!trimmed || isTyping) return
@@ -63,7 +69,6 @@ export function AIZone() {
       }
       setMessages((prev) => [...prev, reply])
       setIsTyping(false)
-      inputRef.current?.focus({ preventScroll: true })
     }, 1200 + Math.random() * 600)
   }, [input, isTyping])
 
@@ -150,7 +155,7 @@ export function AIZone() {
                 placeholder={assistantContent.placeholder}
                 disabled={isTyping}
                 autoComplete="off"
-                className="flex-1 bg-foreground/[0.03] border border-foreground/10 rounded-xl px-4 py-3 text-foreground text-sm placeholder-foreground/50 focus:outline-none focus:border-electric-primary/50 focus:bg-foreground/[0.05] transition-all duration-200 disabled:opacity-50"
+                className="flex-1 bg-foreground/[0.03] border border-foreground/10 rounded-xl px-4 py-3 text-foreground text-sm placeholder:text-foreground/65 focus:outline-none focus:border-electric-primary/50 focus:bg-foreground/[0.05] transition-all duration-200 disabled:opacity-50"
               />
               <LupoButton
                 variant="primary"

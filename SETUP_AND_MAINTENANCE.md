@@ -31,7 +31,7 @@ Visual checks were done in both themes at 1192px and 390px wide. To force a them
 
 ### Contrast audit
 
-`scripts/contrast-audit.js` runs in the browser and checks every visible text node against WCAG 2.2 AA: 4.5:1 for normal text, 3:1 for large text. Open each page and each home tab (`/#components`, `/#colors`, and so on) in both themes, then run it. It reports `failed: 0` when the page passes.
+`scripts/contrast-audit.js` runs in the browser and checks every visible text node and placeholder against WCAG 2.2 AA: 4.5:1 for normal text, 3:1 for large text. Open each page and each home tab (`/#components`, `/#colors`, and so on) in both themes, then run it. It reports `failed: 0` when the page passes.
 
 - Disabled controls are exempt under WCAG 1.4.3 and are skipped.
 - Text over a gradient or image cannot be measured. It is listed under `unverified` and needs a manual check.

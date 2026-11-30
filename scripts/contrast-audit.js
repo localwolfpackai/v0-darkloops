@@ -1,6 +1,6 @@
 // WCAG 2.2 AA contrast audit. Runs in the browser, not in Node.
 // Usage: agent-browser eval "$(cat scripts/contrast-audit.js)"
-// Checks every visible text node: 4.5:1 normal text, 3:1 large text (24px, or 18.66px bold).
+// Checks every visible text node and placeholder: 4.5:1 normal text, 3:1 large text (24px, or 18.66px bold).
 // Composites translucent text and background colors up the ancestor chain.
 // Text over a gradient or image cannot be measured, so it is listed under "unverified" for a manual check.
 ;(() => {
@@ -106,6 +106,31 @@
         required,
         size,
         disabled: Boolean(el.closest(":disabled, [aria-disabled='true']")),
+        className: String(el.className).slice(0, 80) || el.tagName,
+      })
+    }
+  }
+
+  // Placeholders are not text nodes, so check empty fields that show one.
+  for (const el of document.querySelectorAll("input[placeholder], textarea[placeholder]")) {
+    if (el.value || el.closest(".sr-only, [aria-hidden='true'], :disabled, [aria-disabled='true']")) continue
+    const rect = el.getBoundingClientRect()
+    if (getComputedStyle(el).visibility === "hidden" || !rect.width || !rect.height) continue
+    if (hasImageBackground(el)) {
+      unverified.push(el.placeholder.slice(0, 40))
+      continue
+    }
+    checked++
+    const style = getComputedStyle(el, "::placeholder")
+    const bg = backgroundOf(el)
+    const actual = ratio(over(colorOf(style.color), bg), bg)
+    if (actual < 4.5) {
+      failures.push({
+        text: `placeholder: ${el.placeholder.slice(0, 28)}`,
+        ratio: Math.round(actual * 100) / 100,
+        required: 4.5,
+        size: parseFloat(style.fontSize),
+        disabled: false,
         className: String(el.className).slice(0, 80) || el.tagName,
       })
     }
