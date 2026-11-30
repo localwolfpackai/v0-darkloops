@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { LupoButton } from "./lupo-button"
 import { LogoMark } from "./logo"
+import { ThemeToggle } from "./theme-toggle"
 import { navSections, siteConfig } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
@@ -45,7 +46,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
 
   return (
     <nav
-      className="sticky top-0 z-50 bg-background-dark/90 backdrop-blur-xl border-b border-white/[0.06]"
+      className="sticky top-0 z-50 bg-background/90 backdrop-blur-xl border-b border-foreground/[0.06]"
       aria-label="Main navigation"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -57,7 +58,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
             aria-label={`${siteConfig.name} home`}
           >
             <LogoMark className="h-7 w-7" />
-            <span className="hidden sm:block font-display font-semibold text-white text-sm tracking-tight">
+            <span className="hidden sm:block font-display font-semibold text-foreground text-sm tracking-tight">
               {siteConfig.name}
             </span>
           </button>
@@ -74,7 +75,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
                   "px-3 py-1.5 rounded-lg text-sm transition-all duration-200 ease-in-out",
                   activeSection === section.id
                     ? "bg-electric-primary/15 text-electric-primary"
-                    : "text-white/50 hover:text-white hover:bg-white/[0.04]",
+                    : "text-foreground/50 hover:text-foreground hover:bg-foreground/[0.04]",
                 )}
               >
                 {section.label}
@@ -82,7 +83,14 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
             ))}
           </div>
 
-          <Link href="/compare" className="hidden md:inline-flex items-center px-3 py-1.5 text-sm text-white/60 hover:text-electric-primary transition-colors">Compare</Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/compare"
+              className="hidden md:inline-flex items-center px-3 py-1.5 text-sm text-foreground/60 hover:text-electric-primary transition-colors"
+            >
+              Compare
+            </Link>
+            <ThemeToggle />
 
           {/* Mobile Menu Button */}
           <div className="md:hidden">
@@ -101,13 +109,14 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
               )}
             </LupoButton>
           </div>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div
             id="mobile-nav"
-            className="md:hidden py-3 border-t border-white/[0.06]"
+            className="md:hidden py-3 border-t border-foreground/[0.06]"
             role="menu"
           >
             <div className="grid grid-cols-2 gap-1.5">
@@ -121,13 +130,13 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
                     "px-4 py-2.5 rounded-lg text-sm text-left transition-all duration-200",
                     activeSection === section.id
                       ? "bg-electric-primary/15 text-electric-primary"
-                      : "text-white/50 hover:text-white hover:bg-white/[0.04]",
+                      : "text-foreground/50 hover:text-foreground hover:bg-foreground/[0.04]",
                   )}
                 >
                   {section.label}
                 </button>
               ))}
-              <Link href="/compare" onClick={() => setIsMenuOpen(false)} className="px-4 py-2.5 text-sm text-white/60 hover:text-white">Compare</Link>
+              <Link href="/compare" onClick={() => setIsMenuOpen(false)} className="px-4 py-2.5 text-sm text-foreground/60 hover:text-foreground">Compare</Link>
             </div>
           </div>
         )}

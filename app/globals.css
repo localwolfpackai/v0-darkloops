@@ -3,63 +3,64 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Theme tokens. :root is the light theme; .dark is the DarkLup brand theme.
+   next-themes toggles the `dark` class on <html>. */
 :root {
   --font-size: 14px;
 
-  /* Core Colors */
+  /* Brand constants (same in both themes) */
   --background-dark: #0b0b0b;
-  --border-line: rgba(255, 255, 255, 0.05);
   --accent-blue: #45a3ff;
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.6);
-  --text-muted: rgba(255, 255, 255, 0.55);
-  --electric-primary: #45a3ff;
   --electric-secondary: #6b7fff;
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
   --info: #3b82f6;
-
-  /* Gradients */
   --metallic-gradient: linear-gradient(180deg, #ffffff 0%, #dde1e6 25%, #bfc6cd 75%, #ffffff 100%);
   --neon-gradient: linear-gradient(135deg, #8a47e8 0%, #c73b3b 100%);
   --electric-blue-gradient: linear-gradient(135deg, #45a3ff 0%, #6b7fff 100%);
 
-  /* Shadows / glows — consumed by the .blue-glow, .electric-glow, etc. utilities below */
-  --shadow-electric-glow: 0 0 0 1px rgba(69, 163, 255, 0.18), 0 8px 28px -8px rgba(69, 163, 255, 0.35);
-  --shadow-blue-glow: 0 0 0 1px rgba(69, 163, 255, 0.22), 0 10px 30px -10px rgba(69, 163, 255, 0.45);
-  --shadow-neon-glow: 0 0 0 1px rgba(138, 71, 232, 0.25), 0 10px 32px -10px rgba(199, 59, 59, 0.4);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.45), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
-  --shadow-inset-glow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  /* Light theme */
+  --text-primary: #0b0b0b;
+  --text-secondary: rgba(11, 11, 11, 0.7);
+  --text-muted: rgba(11, 11, 11, 0.62);
+  --border-line: rgba(11, 11, 11, 0.1);
+  --electric-primary: #0b66c8; /* darker blue so text keeps 4.5:1 on light surfaces */
+  --on-electric: #ffffff;
 
-  /* Updated standard tokens for better contrast ratios */
-  --background: var(--background-dark);
+  --shadow-electric-glow: 0 0 0 1px rgba(11, 102, 200, 0.18), 0 8px 28px -8px rgba(11, 102, 200, 0.25);
+  --shadow-blue-glow: 0 0 0 1px rgba(11, 102, 200, 0.2), 0 10px 30px -10px rgba(11, 102, 200, 0.3);
+  --shadow-neon-glow: 0 0 0 1px rgba(138, 71, 232, 0.2), 0 10px 32px -10px rgba(199, 59, 59, 0.25);
+  --shadow-card: 0 1px 2px rgba(11, 11, 11, 0.06), 0 8px 24px -12px rgba(11, 11, 11, 0.12);
+  --shadow-hover: 0 4px 12px rgba(11, 11, 11, 0.08), 0 16px 40px -16px rgba(11, 11, 11, 0.18);
+  --shadow-inset-glow: inset 0 0 0 1px rgba(11, 11, 11, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  /* Semantic tokens consumed by Tailwind utilities */
+  --background: #f7f8fa;
   --foreground: var(--text-primary);
-  --card: rgba(0, 0, 0, 0.4);
+  --card: rgba(255, 255, 255, 0.7);
   --card-foreground: var(--text-primary);
-  --popover: var(--background-dark);
+  --popover: #ffffff;
   --popover-foreground: var(--text-primary);
   --primary: var(--text-primary);
-  --primary-foreground: var(--background-dark);
-  --secondary: rgba(0, 0, 0, 0.3);
+  --primary-foreground: #ffffff;
+  --secondary: rgba(11, 11, 11, 0.05);
   --secondary-foreground: var(--text-primary);
-  --muted: rgba(0, 0, 0, 0.2);
+  --muted: rgba(11, 11, 11, 0.05);
   --muted-foreground: var(--text-muted);
-  --accent: var(--accent-blue);
-  --accent-foreground: var(--text-primary);
-  --destructive: var(--error);
+  --accent: var(--electric-primary);
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --border: var(--border-line);
-  --input: transparent;
-  --input-background: rgba(0, 0, 0, 0.2);
-  --switch-background: rgba(0, 0, 0, 0.3);
+  --input: var(--border-line);
+  --input-background: rgba(11, 11, 11, 0.04);
+  --switch-background: rgba(11, 11, 11, 0.15);
+  --ring: var(--electric-primary);
+  --radius: 12px;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: var(--accent-blue);
-  --radius: 12px;
 
-  /* Additional tokens from updates */
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -76,30 +77,34 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --border-line: rgba(255, 255, 255, 0.05);
+  --electric-primary: #45a3ff;
+  --on-electric: #07111c;
+
+  --shadow-electric-glow: 0 0 0 1px rgba(69, 163, 255, 0.18), 0 8px 28px -8px rgba(69, 163, 255, 0.35);
+  --shadow-blue-glow: 0 0 0 1px rgba(69, 163, 255, 0.22), 0 10px 30px -10px rgba(69, 163, 255, 0.45);
+  --shadow-neon-glow: 0 0 0 1px rgba(138, 71, 232, 0.25), 0 10px 32px -10px rgba(199, 59, 59, 0.4);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.45), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --shadow-inset-glow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --background: var(--background-dark);
+  --card: rgba(0, 0, 0, 0.4);
+  --popover: var(--background-dark);
+  --primary-foreground: var(--background-dark);
+  --secondary: rgba(0, 0, 0, 0.3);
+  --muted: rgba(0, 0, 0, 0.2);
+  --accent: var(--accent-blue);
+  --accent-foreground: #ffffff;
+  --destructive: var(--error);
+  --input: transparent;
+  --input-background: rgba(0, 0, 0, 0.2);
+  --switch-background: rgba(0, 0, 0, 0.3);
+  --ring: var(--accent-blue);
+
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -124,6 +129,7 @@
   --color-warning: var(--warning);
   --color-error: var(--error);
   --color-info: var(--info);
+  --color-on-electric: var(--on-electric);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -173,8 +179,6 @@
   body {
     @apply bg-background text-foreground;
     font-family: "Inter Tight", "Inter", sans-serif;
-    background-color: var(--background-dark);
-    color: var(--text-primary);
   }
 
   /* Typography */

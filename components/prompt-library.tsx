@@ -46,7 +46,7 @@ export function PromptLibrary() {
               "px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border",
               activeFilter === filter
                 ? "bg-electric-primary/15 text-electric-primary border-electric-primary/30"
-                : "bg-white/[0.03] text-white/55 border-white/10 hover:text-white hover:border-white/20 hover:bg-white/[0.05]",
+                : "bg-foreground/[0.03] text-foreground/55 border-foreground/10 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]",
             )}
           >
             {filter}
@@ -65,7 +65,7 @@ export function PromptLibrary() {
                   <LupoChip variant="technical" size="sm">
                     {item.category}
                   </LupoChip>
-                  <h3 className="font-display text-base text-white">{item.title}</h3>
+                  <h3 className="font-display text-base text-foreground">{item.title}</h3>
                 </div>
                 <button
                   onClick={() => copyPrompt(item.id, item.prompt)}
@@ -74,7 +74,7 @@ export function PromptLibrary() {
                     "shrink-0 flex items-center justify-center w-9 h-9 rounded-lg border transition-all duration-200",
                     isCopied
                       ? "bg-success/15 border-success/30 text-success"
-                      : "bg-white/[0.03] border-white/10 text-white/55 hover:text-white hover:border-white/20 hover:bg-white/[0.05]",
+                      : "bg-foreground/[0.03] border-foreground/10 text-foreground/55 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]",
                   )}
                 >
                   {isCopied ? (
@@ -84,7 +84,7 @@ export function PromptLibrary() {
                   )}
                 </button>
               </div>
-              <p className="text-white/70 text-sm leading-relaxed text-pretty">{item.prompt}</p>
+              <p className="text-foreground/70 text-sm leading-relaxed text-pretty">{item.prompt}</p>
             </LupoCard>
           )
         })}

@@ -16,12 +16,12 @@ export function LupoCard({ variant = "base", status, hover = true, className, ch
     : ""
 
   const variantClasses = {
-    base: "bg-black/40 backdrop-blur-sm border border-white/10 card-shadow",
+    base: "bg-background/40 backdrop-blur-sm border border-foreground/10 card-shadow",
     electric: "bg-electric-primary/10 backdrop-blur-sm border-l-4 border-l-electric-primary border border-electric-primary/20 electric-glow",
-    circuit: "bg-black/40 backdrop-blur-sm border border-white/10 card-shadow",
-    holographic: "bg-black/30 backdrop-blur-sm border border-white/10 card-shadow",
-    data: "bg-black/40 backdrop-blur-sm border border-dashed border-white/20 card-shadow",
-    status: `bg-black/40 backdrop-blur-sm card-shadow ${
+    circuit: "bg-background/40 backdrop-blur-sm border border-foreground/10 card-shadow",
+    holographic: "bg-background/30 backdrop-blur-sm border border-foreground/10 card-shadow",
+    data: "bg-background/40 backdrop-blur-sm border border-dashed border-foreground/20 card-shadow",
+    status: `bg-background/40 backdrop-blur-sm card-shadow ${
       status === "success"
         ? "border-l-4 border-l-success border border-success/20"
         : status === "warning"
@@ -30,7 +30,7 @@ export function LupoCard({ variant = "base", status, hover = true, className, ch
             ? "border-l-4 border-l-error border border-error/20"
             : status === "active"
               ? "border-l-4 border-l-electric-primary border border-electric-primary/20 electric-glow"
-              : "border border-white/10"
+              : "border border-foreground/10"
     }`,
   }
 
@@ -43,8 +43,8 @@ export function LupoCard({ variant = "base", status, hover = true, className, ch
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
             backgroundImage: `
-              linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px),
-              linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)
+              linear-gradient(90deg, color-mix(in oklab, var(--foreground) 20%, transparent) 1px, transparent 1px),
+              linear-gradient(color-mix(in oklab, var(--foreground) 20%, transparent) 1px, transparent 1px)
             `,
             backgroundSize: "20px 20px",
           }}
@@ -55,7 +55,7 @@ export function LupoCard({ variant = "base", status, hover = true, className, ch
       {variant === "holographic" && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 animate-shimmer pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/5 to-transparent skew-x-12 animate-shimmer pointer-events-none"
         />
       )}
 
@@ -65,7 +65,7 @@ export function LupoCard({ variant = "base", status, hover = true, className, ch
           aria-hidden="true"
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
-            backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(circle, color-mix(in oklab, var(--foreground) 40%, transparent) 1px, transparent 1px)",
             backgroundSize: "8px 8px",
           }}
         />

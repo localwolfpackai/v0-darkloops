@@ -25,10 +25,10 @@ export function LupoChip({
   }
 
   const variantClasses = {
-    default: "bg-black/40 border border-white/15 text-white/90",
+    default: "bg-background/40 border border-foreground/15 text-foreground/90",
     active: "bg-accent-blue/15 border border-accent-blue/60 text-accent-blue",
     electric: "bg-electric-primary/15 border border-electric-primary/60 text-electric-primary",
-    technical: "bg-black/30 border border-dashed border-white/25 text-white/75 font-mono",
+    technical: "bg-background/30 border border-dashed border-foreground/25 text-foreground/75 font-mono",
     success: "bg-success/15 border border-success/60 text-success",
     warning: "bg-warning/15 border border-warning/60 text-warning",
   }

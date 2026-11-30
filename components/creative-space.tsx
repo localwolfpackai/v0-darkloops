@@ -132,7 +132,7 @@ export function CreativeSpace() {
               className={
                 selectedTool === id
                   ? "px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200 bg-electric-primary/15 text-electric-primary border-electric-primary/30"
-                  : "px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200 bg-white/[0.03] text-white/50 border-white/10 hover:text-white hover:border-white/20 hover:bg-white/[0.05]"
+                  : "px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200 bg-foreground/[0.03] text-foreground/50 border-foreground/10 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]"
               }
             >
               {label}
@@ -164,7 +164,7 @@ export function CreativeSpace() {
       {/* Canvas */}
       <LupoCard variant="base" hover={false}>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm font-medium text-white/70">Canvas</h2>
+          <h2 className="text-sm font-medium text-foreground/70">Canvas</h2>
           <LupoChip variant="technical" size="sm">{elements.length} elements</LupoChip>
         </div>
 
@@ -175,7 +175,7 @@ export function CreativeSpace() {
           tabIndex={0}
           role="application"
           aria-label={`Canvas with ${elements.length} elements. Click or press Enter to add a ${selectedTool}.`}
-          className="relative w-full h-72 sm:h-80 bg-white/[0.01] border border-white/[0.06] rounded-xl cursor-crosshair overflow-hidden focus-visible:outline-2 focus-visible:outline-electric-primary"
+          className="relative w-full h-72 sm:h-80 bg-foreground/[0.01] border border-foreground/[0.06] rounded-xl cursor-crosshair overflow-hidden focus-visible:outline-2 focus-visible:outline-electric-primary"
         >
           {elements.map((el) => (
             <div
@@ -215,8 +215,8 @@ export function CreativeSpace() {
               aria-hidden="true"
               className="absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none"
             >
-              <MousePointerClick className="w-8 h-8 text-white/40" />
-              <p className="text-white/55 text-sm">{canvasContent.emptyState}</p>
+              <MousePointerClick className="w-8 h-8 text-foreground/40" />
+              <p className="text-foreground/55 text-sm">{canvasContent.emptyState}</p>
             </div>
           )}
         </div>
@@ -227,19 +227,19 @@ export function CreativeSpace() {
         <LupoCard variant="base" hover={false} className="p-4">
           <div className="text-center">
             <div className="text-2xl font-medium text-electric-primary tabular-nums">{shapesCount}</div>
-            <div className="text-xs text-white/55 mt-1">Shapes</div>
+            <div className="text-xs text-foreground/55 mt-1">Shapes</div>
           </div>
         </LupoCard>
         <LupoCard variant="base" hover={false} className="p-4">
           <div className="text-center">
             <div className="text-2xl font-medium text-electric-secondary tabular-nums">{glyphsCount}</div>
-            <div className="text-xs text-white/55 mt-1">Symbols</div>
+            <div className="text-xs text-foreground/55 mt-1">Symbols</div>
           </div>
         </LupoCard>
         <LupoCard variant="base" hover={false} className="p-4">
           <div className="text-center">
-            <div className="text-2xl font-medium text-white tabular-nums">{textsCount}</div>
-            <div className="text-xs text-white/55 mt-1">Text</div>
+            <div className="text-2xl font-medium text-foreground tabular-nums">{textsCount}</div>
+            <div className="text-xs text-foreground/55 mt-1">Text</div>
           </div>
         </LupoCard>
       </div>

@@ -51,7 +51,7 @@ export function Logo({ className, showWordmark = true, wordmark = "DarkLup", mar
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className={markClassName} />
-      {showWordmark && <span className="font-display font-semibold tracking-tight text-white">{wordmark}</span>}
+      {showWordmark && <span className="font-display font-semibold tracking-tight text-foreground">{wordmark}</span>}
     </span>
   )
 }

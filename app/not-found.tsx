@@ -4,7 +4,7 @@ import { notFoundContent } from "@/lib/content"
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-background-dark flex items-center justify-center px-4">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4">
       <div className="text-center max-w-md w-full">
         {/* Code */}
         <div
@@ -15,8 +15,8 @@ export default function NotFound() {
           {notFoundContent.code}
         </div>
 
-        <h1 className="font-display text-2xl text-white mb-3">{notFoundContent.title}</h1>
-        <p className="text-white/50 text-base leading-relaxed mb-8 max-w-xs mx-auto">
+        <h1 className="font-display text-2xl text-foreground mb-3">{notFoundContent.title}</h1>
+        <p className="text-foreground/50 text-base leading-relaxed mb-8 max-w-xs mx-auto">
           {notFoundContent.description}
         </p>
 
