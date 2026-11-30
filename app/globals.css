@@ -239,7 +239,8 @@
       transform: translateX(-200%) skewX(-12deg);
       opacity: 0;
     }
-    50% {
+    35%,
+    65% {
       opacity: 1;
     }
     100% {
@@ -253,7 +254,7 @@
       stroke-dashoffset: 1000;
       opacity: 0;
     }
-    10% {
+    25% {
       opacity: 1;
     }
     100% {
@@ -296,7 +297,7 @@
 
   @keyframes circuit-flow {
     0% {
-      stroke-dashoffset: 220;
+      stroke-dashoffset: 48;
     }
     100% {
       stroke-dashoffset: 0;
@@ -323,11 +324,11 @@
   }
 
   .animate-shimmer {
-    animation: shimmer 2.5s ease-in-out infinite;
+    animation: shimmer 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   }
 
   .animate-circuit-draw {
-    animation: circuit-draw 2s ease-out forwards;
+    animation: circuit-draw 4s cubic-bezier(0.45, 0, 0.55, 1) forwards;
     stroke-dasharray: 1000;
     stroke-dashoffset: 1000;
   }
@@ -345,12 +346,12 @@
   }
 
   .animate-circuit-flow {
-    stroke-dasharray: 14 8;
-    animation: circuit-flow 1.6s linear infinite;
+    stroke-dasharray: 14 10;
+    animation: circuit-flow 6s linear infinite;
   }
 
   .animate-circuit-pulse {
-    animation: circuit-pulse 2.4s ease-in-out infinite;
+    animation: circuit-pulse 4s ease-in-out infinite;
   }
 
   .animate-matrix-rain {

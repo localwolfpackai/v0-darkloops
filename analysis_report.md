@@ -1,4 +1,4 @@
-# Repository Analysis: DarkLoops Component Lab
+# Repository Analysis: DarkLup Component Lab
 
 ## 1. Structure and Contents
 
@@ -15,7 +15,7 @@ This repository is a Next.js 14 App Router application serving as a component la
 
 ## 2. Original Purpose and Typical Use Case
 
-The original purpose of this repository is to act as a **"living showcase" and playground for a custom design system** (named DarkLoops or DarkLup).
+The original purpose of this repository is to act as a **"living showcase" and playground for a custom design system** (named DarkLup).
 
 **Typical Use Cases:**
 *   **Design Handoff & Prototyping:** A place for designers and developers to see "electric", "holographic", and dark-themed UI components in action before implementing them in a production app.
