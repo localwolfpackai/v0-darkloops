@@ -23,6 +23,7 @@ DarkLup is a calm design system site that people can browse and agents can read.
 | Type check | `npx tsc --noEmit -p .` |
 | Lint | `pnpm lint` |
 | Production build | `pnpm build` |
+| Contrast audit (browser) | `agent-browser eval "$(cat scripts/contrast-audit.js)"` |
 
 `next.config.mjs` ignores TypeScript and ESLint errors during builds, so a green build does not prove the code is clean. Run the type check yourself before pushing.
 
@@ -55,5 +56,6 @@ design/               screenshots used in the README
 
 - [ ] `npx tsc --noEmit -p .` reports no errors in files you touched
 - [ ] Checked in light and dark, at desktop and 390px wide
+- [ ] Contrast audit reports `failed: 0` in both themes for any page you touched
 - [ ] `/robots.txt`, `/sitemap.xml` and `/opengraph-image` still return 200 if you touched metadata
 - [ ] Copy, docs and agent notes updated to match the change

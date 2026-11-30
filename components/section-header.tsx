@@ -14,7 +14,7 @@ export function SectionHeader({ title, description, className }: SectionHeaderPr
   return (
     <div className={cn("text-center", className)}>
       <h1 className="font-display text-4xl md:text-5xl text-foreground text-balance mb-4">{title}</h1>
-      <p className="text-foreground/60 text-base md:text-lg max-w-[38rem] mx-auto leading-relaxed text-pretty">{description}</p>
+      <p className="text-foreground/65 text-base md:text-lg max-w-[38rem] mx-auto leading-relaxed text-pretty">{description}</p>
     </div>
   )
 }

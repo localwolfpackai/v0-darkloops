@@ -75,7 +75,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
                   "px-3 py-1.5 rounded-lg text-sm transition-all duration-200 ease-in-out",
                   activeSection === section.id
                     ? "bg-electric-primary/15 text-electric-primary"
-                    : "text-foreground/50 hover:text-foreground hover:bg-foreground/[0.04]",
+                    : "text-foreground/65 hover:text-foreground hover:bg-foreground/[0.04]",
                 )}
               >
                 {section.label}
@@ -86,7 +86,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
           <div className="flex items-center gap-2">
             <Link
               href="/compare"
-              className="hidden md:inline-flex items-center px-3 py-1.5 text-sm text-foreground/60 hover:text-electric-primary transition-colors"
+              className="hidden md:inline-flex items-center px-3 py-1.5 text-sm text-foreground/65 hover:text-electric-primary transition-colors"
             >
               Compare
             </Link>
@@ -130,13 +130,13 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
                     "px-4 py-2.5 rounded-lg text-sm text-left transition-all duration-200",
                     activeSection === section.id
                       ? "bg-electric-primary/15 text-electric-primary"
-                      : "text-foreground/50 hover:text-foreground hover:bg-foreground/[0.04]",
+                      : "text-foreground/65 hover:text-foreground hover:bg-foreground/[0.04]",
                   )}
                 >
                   {section.label}
                 </button>
               ))}
-              <Link href="/compare" onClick={() => setIsMenuOpen(false)} className="px-4 py-2.5 text-sm text-foreground/60 hover:text-foreground">Compare</Link>
+              <Link href="/compare" onClick={() => setIsMenuOpen(false)} className="px-4 py-2.5 text-sm text-foreground/65 hover:text-foreground">Compare</Link>
             </div>
           </div>
         )}

@@ -29,16 +29,15 @@ export function AIZone() {
   ])
   const [input, setInput] = useState("")
   const [isTyping, setIsTyping] = useState(false)
-  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const logRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [])
-
+  // Scroll only the chat log. scrollIntoView would also scroll the whole page.
   useEffect(() => {
-    scrollToBottom()
-  }, [messages, scrollToBottom])
+    const log = logRef.current
+    if (!log || messages.length < 2) return
+    log.scrollTo({ top: log.scrollHeight, behavior: "smooth" })
+  }, [messages, isTyping])
 
   const handleSend = useCallback(async () => {
     const trimmed = input.trim()
@@ -64,7 +63,7 @@ export function AIZone() {
       }
       setMessages((prev) => [...prev, reply])
       setIsTyping(false)
-      setTimeout(() => inputRef.current?.focus(), 50)
+      inputRef.current?.focus({ preventScroll: true })
     }, 1200 + Math.random() * 600)
   }, [input, isTyping])
 
@@ -87,6 +86,7 @@ export function AIZone() {
           <div className="flex flex-col h-[420px]">
             {/* Messages */}
             <div
+              ref={logRef}
               className="flex-1 overflow-y-auto space-y-3 mb-4 pr-1"
               role="log"
               aria-live="polite"
@@ -107,7 +107,7 @@ export function AIZone() {
                   >
                     <p>{message.content}</p>
                     <time
-                      className="text-xs text-foreground/55 mt-2 block"
+                      className="text-xs text-foreground/65 mt-2 block"
                       dateTime={message.timestamp.toISOString()}
                     >
                       {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -133,8 +133,6 @@ export function AIZone() {
                   </div>
                 </div>
               )}
-
-              <div ref={messagesEndRef} />
             </div>
 
             {/* Input */}
@@ -171,7 +169,7 @@ export function AIZone() {
       </div>
 
       {/* Helper text */}
-      <p className="text-center text-foreground/55 text-sm max-w-md mx-auto">
+      <p className="text-center text-foreground/65 text-sm max-w-md mx-auto">
         {assistantContent.helperText}
       </p>
     </div>

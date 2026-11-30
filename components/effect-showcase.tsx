@@ -151,11 +151,11 @@ function EffectCard({ title, description, effectType, icon: Icon }: EffectCardPr
       <div className="relative z-10 flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-medium leading-6 text-foreground">{title}</h3>
-          <span className="inline-flex h-5 items-center rounded-full border border-electric-primary/20 bg-electric-primary/10 px-2 font-mono text-[10px] uppercase leading-none tracking-wide text-electric-primary">
+          <span className="inline-flex h-5 items-center rounded-full border border-electric-primary/20 bg-electric-primary/10 px-2 font-mono text-xs uppercase leading-none tracking-wide text-electric-primary">
             {effectType}
           </span>
         </div>
-        <p className="text-sm leading-relaxed text-foreground/50 text-pretty">{description}</p>
+        <p className="text-sm leading-relaxed text-foreground/65 text-pretty">{description}</p>
       </div>
     </article>
   )

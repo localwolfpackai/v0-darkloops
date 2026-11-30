@@ -166,7 +166,7 @@ export const agentNotes: Record<string, AgentNote> = {
       "Agent: reference tokens by name, never paste raw hex into components. The surface is near-black and the single accent is electric blue; keep contrast at WCAG AA or better.",
     usage: [
       { key: "background", value: "#0B0B0B → bg-background-dark" },
-      { key: "text", value: "#FFFFFF → text-white" },
+      { key: "text", value: "#FFFFFF → text-foreground" },
       { key: "accent", value: "#45A3FF → text-electric-primary" },
       { key: "secondary", value: "#6B7FFF → text-electric-secondary" },
       { key: "contrast-target", value: "WCAG AA" },
@@ -313,9 +313,9 @@ export const headingScale = [
 ]
 
 export const bodyTextSamples = [
-  { className: "text-white", text: "Primary text is white with comfortable line-height for easy reading." },
-  { className: "text-white/60", text: "Secondary text uses reduced opacity for supporting information." },
-  { className: "text-white/35", text: "Muted text is for hints, captions, and less important details." },
+  { className: "text-foreground", text: "Primary text uses full foreground contrast with comfortable line-height." },
+  { className: "text-foreground/80", text: "Secondary text uses reduced opacity for supporting information." },
+  { className: "text-foreground/65", text: "Muted text is for hints and captions, and never drops below 65%." },
 ]
 
 export const sampleLabels = ["Active", "v2.0", "1920×1080", "8pt grid"]

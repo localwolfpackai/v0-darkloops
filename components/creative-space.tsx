@@ -132,7 +132,7 @@ export function CreativeSpace() {
               className={
                 selectedTool === id
                   ? "px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200 bg-electric-primary/15 text-electric-primary border-electric-primary/30"
-                  : "px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200 bg-foreground/[0.03] text-foreground/50 border-foreground/10 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]"
+                  : "px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200 bg-foreground/[0.03] text-foreground/65 border-foreground/10 hover:text-foreground hover:border-foreground/20 hover:bg-foreground/[0.05]"
               }
             >
               {label}
@@ -215,8 +215,8 @@ export function CreativeSpace() {
               aria-hidden="true"
               className="absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none"
             >
-              <MousePointerClick className="w-8 h-8 text-foreground/40" />
-              <p className="text-foreground/55 text-sm">{canvasContent.emptyState}</p>
+              <MousePointerClick className="w-8 h-8 text-foreground/65" />
+              <p className="text-foreground/65 text-sm">{canvasContent.emptyState}</p>
             </div>
           )}
         </div>
@@ -227,19 +227,19 @@ export function CreativeSpace() {
         <LupoCard variant="base" hover={false} className="p-4">
           <div className="text-center">
             <div className="text-2xl font-medium text-electric-primary tabular-nums">{shapesCount}</div>
-            <div className="text-xs text-foreground/55 mt-1">Shapes</div>
+            <div className="text-xs text-foreground/65 mt-1">Shapes</div>
           </div>
         </LupoCard>
         <LupoCard variant="base" hover={false} className="p-4">
           <div className="text-center">
             <div className="text-2xl font-medium text-electric-secondary tabular-nums">{glyphsCount}</div>
-            <div className="text-xs text-foreground/55 mt-1">Symbols</div>
+            <div className="text-xs text-foreground/65 mt-1">Symbols</div>
           </div>
         </LupoCard>
         <LupoCard variant="base" hover={false} className="p-4">
           <div className="text-center">
             <div className="text-2xl font-medium text-foreground tabular-nums">{textsCount}</div>
-            <div className="text-xs text-foreground/55 mt-1">Text</div>
+            <div className="text-xs text-foreground/65 mt-1">Text</div>
           </div>
         </LupoCard>
       </div>

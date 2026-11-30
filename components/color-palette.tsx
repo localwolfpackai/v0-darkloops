@@ -14,8 +14,8 @@ function Swatch({ color, name, value, description }: ColorToken) {
       />
       <div className="flex-1 min-w-0">
         <div className="font-medium text-foreground text-sm">{name}</div>
-        <div className="font-mono text-xs text-foreground/55 truncate">{value}</div>
-        {description && <div className="text-xs text-foreground/55 mt-0.5">{description}</div>}
+        <div className="font-mono text-xs text-foreground/65 truncate">{value}</div>
+        {description && <div className="text-xs text-foreground/65 mt-0.5">{description}</div>}
       </div>
     </div>
   )
@@ -51,7 +51,7 @@ export function ColorPalette() {
               />
               <div>
                 <div className="font-medium text-foreground text-sm">{g.name}</div>
-                <div className="text-xs text-foreground/55">{g.description}</div>
+                <div className="text-xs text-foreground/65">{g.description}</div>
               </div>
             </div>
           ))}
