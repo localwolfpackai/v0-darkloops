@@ -16,13 +16,14 @@ Open http://localhost:3000. Requires Node 18 or newer.
 
 ## Checks run on this repo
 
-These are the exact commands used to verify each change. Run them before opening a PR.
+These are the exact commands used to verify each change. `pnpm check` runs the first three, and the `Checks` GitHub Action (`.github/workflows/checks.yml`) runs it on every PR and every push to `main`.
 
 | Purpose | Command |
 |---------|---------|
-| Type check (the build ignores TS errors) | `npx tsc --noEmit -p .` |
+| Type check | `pnpm typecheck` |
 | Lint | `pnpm lint` |
-| Production build | `pnpm build` |
+| Production build (also fails on type or lint errors) | `pnpm build` |
+| All three | `pnpm check` |
 | Strip trailing whitespace | `grep -rlE "[[:space:]]+$" app components lib --include=*.ts --include=*.tsx --include=*.css \| xargs sed -i -E 's/[[:space:]]+$//'` |
 | WCAG 2.2 AA contrast, per page and theme | `agent-browser eval "$(cat scripts/contrast-audit.js)"` |
 | robots, sitemap and OG respond | `curl -s localhost:3000/robots.txt`, `curl -s localhost:3000/sitemap.xml`, `curl -sI localhost:3000/opengraph-image` |
@@ -35,7 +36,7 @@ Visual checks were done in both themes at 1192px and 390px wide. To force a them
 
 - Disabled controls are exempt under WCAG 1.4.3 and are skipped.
 - Text over a gradient or image cannot be measured. It is listed under `unverified` and needs a manual check.
-- Last run: 0 failures across all 8 home tabs, `/compare` and `/getting-started`, in light and dark.
+- Last run, 30 November 2026: 0 failures across all 8 home tabs, `/compare`, `/getting-started` and the 404 page, in light and dark, at 1280px and 390px.
 
 ## Theming
 
@@ -70,16 +71,18 @@ Visual checks were done in both themes at 1192px and 390px wide. To force a them
 
 ## Reusing this in another project
 
+The habits worth copying to every project (README layout, AGENTS.md, checks, centralized copy, accessibility) are in [PROJECT_STANDARD.md](PROJECT_STANDARD.md). The steps below copy DarkLup's theme and metadata setup specifically.
+
 1. Copy `AGENTS.md`, `app/globals.css` (tokens and animations), `components/theme-provider.tsx`, `components/theme-toggle.tsx`, `components/logo.tsx`, `lib/site.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx` and `app/icon.svg`.
 2. Install the dependencies: `pnpm add next-themes lucide-react geist`.
 3. Wrap the app in `ThemeProvider` in `app/layout.tsx` with `attribute="class"`, `defaultTheme="dark"` and `enableSystem`, and add `suppressHydrationWarning` to `<html>`.
-4. Replace the name, colors and routes in the copied files, then run the checks above.
+4. Replace the name, colors and routes in the copied files, then run the checks above. Everything named `lupo-*`, the palette values in `app/globals.css`, the copy in `lib/content.ts`, the logo and the OG card are DarkLup branding; the token names, theme plumbing, metadata files and `AgentNote` shape are the portable parts.
 
 ## Adding components
 
 - shadcn primitive: `npx shadcn@latest add <component>`; it follows `components.json`.
 - Brand component: add `components/lupo-<name>.tsx`, style it only with tokens from `app/globals.css`, and render it in `components/component-showcase.tsx`.
-- New animation: add the keyframes and class to `app/globals.css`, with a duration of 4s or more and a `prefers-reduced-motion` fallback.
+- New animation: add the keyframes and class to `app/globals.css`, with a duration of 4s or more (loading indicators are the only exception) and add the class to the `prefers-reduced-motion` block.
 
 ## Deploying
 
@@ -87,6 +90,6 @@ Vercel deploys on every push to `main`. Work on a branch, open a PR, and merge o
 
 ## Known gaps
 
-- `next.config.mjs` sets `ignoreBuildErrors` and `ignoreDuringBuilds`. Turn both off once the type check and lint are clean, so CI catches regressions.
-- There are no automated tests or CI workflow yet. A GitHub Action running the type check, lint and build would close this.
+- There are no unit or browser tests. CI covers type check, lint and build only.
+- The contrast audit runs by hand in a browser, not in CI. Running it in CI would need Playwright as a dev dependency.
 - The site is on Next.js 14 while some docs and v0 default to 16. Upgrade deliberately, not as part of a content change.

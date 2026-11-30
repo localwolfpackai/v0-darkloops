@@ -344,11 +344,11 @@
   }
 
   .animate-matrix-pulse {
-    animation: matrix-pulse 3s ease-in-out infinite;
+    animation: matrix-pulse 4s ease-in-out infinite;
   }
 
   .animate-glow-breathe {
-    animation: glow-breathe 3.5s ease-in-out infinite;
+    animation: glow-breathe 4s ease-in-out infinite;
   }
 
   .animate-glow-orbit {
@@ -365,7 +365,7 @@
   }
 
   .animate-matrix-rain {
-    animation: matrix-rain 1.8s linear infinite;
+    animation: matrix-rain 4s linear infinite;
   }
 
   @keyframes dot-pulse {
@@ -379,7 +379,7 @@
   }
 
   .animate-dot-pulse {
-    animation: dot-pulse 2.4s ease-in-out infinite;
+    animation: dot-pulse 4s ease-in-out infinite;
   }
 
   /* Effect previews stay calm: ambient loops are paused until the card is hovered or focused. */
@@ -491,7 +491,7 @@ html {
   border-radius: 4px;
 }
 
-/* Loading spinner animation */
+/* Loading spinner. Loading indicators are the one exception to the 4s motion rule. */
 @keyframes spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -499,14 +499,6 @@ html {
 
 .animate-spin-slow {
   animation: spin 0.8s linear infinite;
-}
-
-/* Standardized glass surface utility */
-.glass-surface {
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* ─── Agent Context Card ────────────────────────────────────────────────────
