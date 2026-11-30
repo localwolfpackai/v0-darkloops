@@ -19,9 +19,9 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
         {/* Layered cinematic lighting — decorative */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           {/* Top spotlight */}
-          <div className="absolute left-1/2 top-[-30%] h-[70%] w-[120%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(69,163,255,0.22),transparent_70%)] blur-2xl" />
+          <div className="absolute left-1/2 top-[-30%] h-[70%] w-[120%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--electric-primary)_22%,transparent),transparent_70%)] blur-2xl" />
           {/* Lower secondary glow */}
-          <div className="absolute left-[15%] bottom-[-25%] h-[55%] w-[55%] rounded-full bg-[radial-gradient(circle,rgba(107,127,255,0.16),transparent_70%)] blur-3xl" />
+          <div className="absolute left-[15%] bottom-[-25%] h-[55%] w-[55%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--electric-secondary)_16%,transparent),transparent_70%)] blur-3xl" />
           {/* Fine grid for depth */}
           <div
             className="absolute inset-0 opacity-[0.05]"
@@ -42,7 +42,7 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
         <div className="mx-auto max-w-3xl">
           {/* Brand lockup: logo + wordmark sit together as one unit */}
           <div className="mb-6 inline-flex items-center gap-2.5">
-            <LogoMark className="h-9 w-9 drop-shadow-[0_0_24px_rgba(69,163,255,0.45)]" />
+            <LogoMark className="h-9 w-9 drop-shadow-[0_0_24px_color-mix(in_oklab,var(--electric-primary)_45%,transparent)]" />
             <span className="font-display text-xl font-semibold tracking-tight text-foreground">
               {heroContent.wordmark}
             </span>
