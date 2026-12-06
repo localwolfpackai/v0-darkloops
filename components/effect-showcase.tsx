@@ -49,7 +49,7 @@ function EffectStage({ effectType, Icon }: { effectType: EffectType; Icon: Lucid
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="absolute h-24 w-24 rounded-full bg-electric-primary/30 blur-2xl animate-glow-breathe" />
           <div className="absolute h-20 w-20 animate-glow-orbit">
-            <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-electric-primary shadow-[0_0_8px_2px_rgba(69,163,255,0.7)]" />
+            <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-electric-primary shadow-[0_0_8px_2px_color-mix(in_oklab,var(--electric-primary)_70%,transparent)]" />
           </div>
         </div>
       )}
@@ -68,14 +68,14 @@ function EffectStage({ effectType, Icon }: { effectType: EffectType; Icon: Lucid
             className="absolute inset-0"
             style={{
               backgroundImage:
-                "linear-gradient(115deg, transparent 30%, rgba(56, 189, 248, 0.14) 50%, transparent 70%)",
+                "linear-gradient(115deg, transparent 30%, color-mix(in oklab, var(--electric-primary) 14%, transparent) 50%, transparent 70%)",
             }}
           />
           <div
             className="absolute inset-0 animate-shimmer"
             style={{
               backgroundImage:
-                "linear-gradient(115deg, transparent 35%, rgba(56, 189, 248, 0.22) 50%, transparent 65%)",
+                "linear-gradient(115deg, transparent 35%, color-mix(in oklab, var(--electric-primary) 22%, transparent) 50%, transparent 65%)",
             }}
           />
         </div>
@@ -123,7 +123,7 @@ function EffectStage({ effectType, Icon }: { effectType: EffectType; Icon: Lucid
             className="absolute inset-0 animate-matrix-rain"
             style={{
               backgroundImage:
-                "linear-gradient(to bottom, transparent 0%, rgba(69,163,255,0.09) 45%, transparent 55%)",
+                "linear-gradient(to bottom, transparent 0%, color-mix(in oklab, var(--electric-primary) 9%, transparent) 45%, transparent 55%)",
               backgroundSize: "100% 28px",
             }}
           />
@@ -144,7 +144,7 @@ function EffectCard({ title, description, effectType, icon: Icon }: EffectCardPr
     <article
       tabIndex={0}
       aria-label={`${title} effect preview`}
-      className="effect-card group relative flex flex-col gap-4 rounded-xl border border-foreground/[0.06] bg-foreground/[0.02] p-5 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-electric-primary/30 hover:bg-foreground/[0.04] hover:shadow-[0_12px_40px_-16px_rgba(69,163,255,0.45)] focus-visible:border-electric-primary/30"
+      className="effect-card group relative flex flex-col gap-4 rounded-xl border border-foreground/[0.06] bg-foreground/[0.02] p-5 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-electric-primary/30 hover:bg-foreground/[0.04] hover:shadow-[0_12px_40px_-16px_color-mix(in_oklab,var(--electric-primary)_45%,transparent)] focus-visible:border-electric-primary/30"
     >
       <EffectStage effectType={effectType} Icon={Icon} />
 

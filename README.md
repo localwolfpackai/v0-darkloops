@@ -6,7 +6,7 @@
 
 | Desktop | Mobile |
 |---------|--------|
-| <img src="design/live-desktop.png" alt="DarkLup home page on desktop: the hero reads 'A design system your AI agent can actually read'" width="620"> | <img src="design/live-mobile.png" alt="DarkLup home page on a phone" width="220"> |
+| <img src="design/live-desktop.png" alt="DarkLup home page on desktop, dark theme: the hero reads 'Built for humans. Readable by agents.' above the agent context block" width="620"> | <img src="design/live-mobile.png" alt="DarkLup home page on a phone, dark theme: the same hero with the Browse Components and View Foundations buttons" width="220"> |
 
 ## What's on the site
 
@@ -41,21 +41,11 @@ pnpm dev
 
 Then open http://localhost:3000.
 
-Checks before pushing:
+Check before pushing (type check, lint and build, the same as CI runs on every PR):
 
 ```bash
-npx tsc --noEmit -p .
+pnpm check
 ```
-
-```bash
-pnpm lint
-```
-
-```bash
-pnpm build
-```
-
-The build ignores type and lint errors, so run the type check yourself.
 
 ## Where things live
 
@@ -66,12 +56,15 @@ components/ui/  shadcn and Radix primitives
 lib/            site copy (content.ts) and the canonical URL (site.ts)
 public/         logos, favicons and static images
 design/         screenshots, including the hero before and after
+scripts/        the browser contrast audit
+.github/        the Checks workflow
 ```
 
 ## Docs
 
 - [AGENTS.md](AGENTS.md): rules and commands for AI coding agents
 - [SETUP_AND_MAINTENANCE.md](SETUP_AND_MAINTENANCE.md): checks, theming, SEO files, image inventory and how to reuse this in another project
+- [PROJECT_STANDARD.md](PROJECT_STANDARD.md): the standard this repo follows, written to copy into other projects
 - [design/README.md](design/README.md): earlier design snapshots
 
 The repo stays in sync with its v0 project, so changes made in v0 land here on a branch.

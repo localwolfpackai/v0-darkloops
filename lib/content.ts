@@ -193,9 +193,11 @@ export const agentNotes: Record<string, AgentNote> = {
       { key: "effect-types", value: "glow | shimmer | circuit | matrix" },
       { key: "role", value: "decorative only" },
       { key: "accessibility", value: "aria-hidden, non-blocking" },
+      { key: "motion", value: "ambient loops 4s+, off under prefers-reduced-motion; loading indicators exempt" },
+      { key: "color", value: "color-mix(in oklab, var(--electric-primary) N%, transparent), never rgba()" },
     ],
     prompt:
-      "Add DarkLup effects (glow, shimmer, circuit, matrix) as subtle decoration only. Keep them aria-hidden and ensure content remains fully usable without them.",
+      "Add DarkLup effects (glow, shimmer, circuit, matrix) as subtle decoration only. Keep them aria-hidden, loop them no faster than 4s, tint them by mixing tokens rather than raw rgba, and ensure content remains fully usable without them.",
   },
   prompts: {
     directive:
