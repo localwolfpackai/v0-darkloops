@@ -18,15 +18,18 @@ Open http://localhost:3000. Requires Node 18 or newer.
 
 These are the exact commands used to verify each change. `pnpm check` runs the first three, and the `Checks` GitHub Action (`.github/workflows/checks.yml`) runs it on every PR and every push to `main`.
 
-| Purpose | Command |
-|---------|---------|
-| Type check | `pnpm typecheck` |
-| Lint | `pnpm lint` |
-| Production build (also fails on type or lint errors) | `pnpm build` |
-| All three | `pnpm check` |
-| Strip trailing whitespace | `grep -rlE "[[:space:]]+$" app components lib --include=*.ts --include=*.tsx --include=*.css \| xargs sed -i -E 's/[[:space:]]+$//'` |
-| WCAG 2.2 AA contrast, per page and theme | `agent-browser eval "$(cat scripts/contrast-audit.js)"` |
-| robots, sitemap and OG respond | `curl -s localhost:3000/robots.txt`, `curl -s localhost:3000/sitemap.xml`, `curl -sI localhost:3000/opengraph-image` |
+| Purpose | Command | Success looks like |
+|---------|---------|--------------------|
+| Type check | `pnpm typecheck` | No output, exit code 0 |
+| Lint | `pnpm lint` | No output after the `eslint .` line |
+| Production build (also fails on type or lint errors) | `pnpm build` | `✓ Compiled successfully`, then a route table; output goes to `.next/` |
+| All three | `pnpm check` | The build's route table at the end |
+| Dev server | `pnpm dev` | `Ready` and http://localhost:3000 |
+| Strip trailing whitespace | `grep -rlE "[[:space:]]+$" app components lib --include=*.ts --include=*.tsx --include=*.css \| xargs sed -i -E 's/[[:space:]]+$//'` | No output |
+| WCAG 2.2 AA contrast, per page and theme | `agent-browser eval "$(cat scripts/contrast-audit.js)"` | JSON with `"failed": 0` |
+| robots, sitemap and OG respond | `curl -s localhost:3000/robots.txt`, `curl -s localhost:3000/sitemap.xml`, `curl -sI localhost:3000/opengraph-image` | Text, XML, and `HTTP/1.1 200` with `content-type: image/png` |
+
+`agent-browser` is the browser tool v0 provides. Anywhere else, run the same script with Playwright: open the page, then `page.evaluate()` the file's contents.
 
 Visual checks were done in both themes at 1192px and 390px wide. To force a theme, run `localStorage.setItem('theme', 'light')` (or `'dark'`) in the browser console and reload.
 
@@ -84,9 +87,34 @@ The habits worth copying to every project (README layout, AGENTS.md, checks, cen
 - Brand component: add `components/lupo-<name>.tsx`, style it only with tokens from `app/globals.css`, and render it in `components/component-showcase.tsx`.
 - New animation: add the keyframes and class to `app/globals.css`, with a duration of 4s or more (loading indicators are the only exception) and add the class to the `prefers-reduced-motion` block.
 
+## Configuration
+
+The site needs no environment variables and holds no secrets, so there is no `.env.example`. The one variable it reads, `VERCEL_PROJECT_PRODUCTION_URL` in `lib/site.ts`, is set by Vercel automatically. Locally it falls back to `http://localhost:3000`.
+
+## Recovery
+
+| What | Where it lives | Backed up | How to get it back |
+|------|----------------|-----------|--------------------|
+| Code, docs, screenshots | GitHub, `localwolfpackai/v0-darkloops` | Yes, every push | Clone the repo |
+| Deploy settings and domain | Vercel project `v0-darkloops` (team lupostudios) | No, dashboard only | Reconnect the repo in Vercel; the defaults work, with no env vars to re-enter |
+| Visitor analytics | Vercel Analytics | No | Not recoverable; nothing depends on it |
+| The original v0 chat | [v0.app/chat/gwXJCrz4WRz](https://v0.app/chat/gwXJCrz4WRz) | No | Not needed; the repo is the source of truth |
+
+There is no database, CMS or uploaded media.
+
+**Fresh machine:** Node 18 or newer (CI uses 20), pnpm 10, and git. Chromium with Playwright is needed only for screenshots and the contrast audit. Deploy settings need access to the lupostudios team on Vercel.
+
 ## Deploying
 
-Vercel deploys on every push to `main`. Work on a branch, open a PR, and merge once the checks pass; the Vercel preview URL on the PR shows the result first. Changes made in v0 land in this repo on a branch, so pull before editing locally.
+Vercel deploys on every push to `main`. Work on a branch, open a PR, and merge once the checks pass; the Vercel preview URL on the PR shows the result first. Changes made in v0 land in this repo on a `v0/*` branch, so pull before editing locally, and merge those branches in the order they were made.
+
+**Rolling back a bad deploy:** in Vercel, open the `v0-darkloops` project, then Deployments. Open the menu on the last good production deployment and choose Instant Rollback. The site switches back in seconds. Then revert the PR on GitHub so `main` matches what's live.
+
+## Maintenance
+
+- **Dependencies:** updated by hand. Look about once a month, or when v0 pushes a change that needs one. There is no Dependabot on purpose: fewer bots opening PRs.
+- **Generated files:** `pnpm-lock.yaml` (from `pnpm install`), the README screenshots in `design/live-*.png` (retake them to the spec in [PROJECT_STANDARD.md](PROJECT_STANDARD.md) when the first screen changes), and `components/ui/` (started from shadcn and edited since, so don't regenerate it over the top).
+- **Not maintained, on purpose:** `public/og-image.png` and `public/placeholder*` (v0 leftovers, unused), `design/` snapshots other than the two README screenshots, and the Next.js 16 upgrade (see Known gaps).
 
 ## Known gaps
 

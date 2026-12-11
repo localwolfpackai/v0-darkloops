@@ -64,6 +64,7 @@ scripts/        the browser contrast audit
 
 - [AGENTS.md](AGENTS.md): rules and commands for AI coding agents
 - [SETUP_AND_MAINTENANCE.md](SETUP_AND_MAINTENANCE.md): checks, theming, SEO files, image inventory and how to reuse this in another project
+- [SESSION-LOG.md](SESSION-LOG.md): where things stand and the next action
 - [PROJECT_STANDARD.md](PROJECT_STANDARD.md): the standard this repo follows, written to copy into other projects
 - [design/README.md](design/README.md): earlier design snapshots
 
