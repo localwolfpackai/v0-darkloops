@@ -96,19 +96,19 @@ The site needs no environment variables and holds no secrets, so there is no `.e
 | What | Where it lives | Backed up | How to get it back |
 |------|----------------|-----------|--------------------|
 | Code, docs, screenshots | GitHub, `localwolfpackai/v0-darkloops` | Yes, every push | Clone the repo |
-| Deploy settings and domain | Vercel project `v0-darkloops` (team lupostudios) | No, dashboard only | Reconnect the repo in Vercel; the defaults work, with no env vars to re-enter |
+| Deploy settings and domain | Vercel project `v0-darkloops` (team humanlup) | No, dashboard only | Reconnect the repo in Vercel; the defaults work, with no env vars to re-enter |
 | Visitor analytics | Vercel Analytics | No | Not recoverable; nothing depends on it |
 | The original v0 chat | [v0.app/chat/gwXJCrz4WRz](https://v0.app/chat/gwXJCrz4WRz) | No | Not needed; the repo is the source of truth |
 
 There is no database, CMS or uploaded media.
 
-**Fresh machine:** Node 18 or newer (CI uses 20), pnpm 10, and git. Chromium with Playwright is needed only for screenshots and the contrast audit. Deploy settings need access to the lupostudios team on Vercel.
+**Fresh machine:** Node 18 or newer (CI uses 20), pnpm 10, and git. Chromium with Playwright is needed only for screenshots and the contrast audit. Deploy settings need access to the humanlup team on Vercel.
 
 ## Deploying
 
 Vercel deploys on every push to `main`. Work on a branch, open a PR, and merge once the checks pass; the Vercel preview URL on the PR shows the result first. Changes made in v0 land in this repo on a `v0/*` branch, so pull before editing locally, and merge those branches in the order they were made.
 
-**Rolling back a bad deploy:** in Vercel, open the `v0-darkloops` project, then Deployments. Open the menu on the last good production deployment and choose Instant Rollback. The site switches back in seconds. Then revert the PR on GitHub so `main` matches what's live.
+**Rolling back a bad deploy:** in Vercel, open the `v0-darkloops` project, then Deployments. Open the menu on the last good production deployment and choose Instant Rollback. The site switches back in seconds. While rolled back, Vercel stops sending new merges to the live site. Revert the bad PR on GitHub, wait for that deployment to finish, then choose Promote on it (or Undo Rollback on the project page) so merges go live again.
 
 ## Maintenance
 

@@ -86,7 +86,7 @@ Add a fresh-machine list: what the setup assumes but doesn't install (system too
 
 - Try risky changes on a branch and look at the preview deploy before merging.
 - Database or content migrations: how they run, and how to undo them, written down before the first one.
-- Rollback steps for a bad deploy, in plain words. On Vercel: Instant Rollback to the last good deployment, then revert the PR so `main` matches what's live.
+- Rollback steps for a bad deploy, in plain words. On Vercel: Instant Rollback to the last good deployment. That pauses automatic deploys to the live site, so after reverting the PR, promote the new deployment (or Undo Rollback) to turn them back on.
 
 ## 14. Expected results
 
