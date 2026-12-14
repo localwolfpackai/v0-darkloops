@@ -94,12 +94,19 @@ export default function HomePage() {
                 href={siteConfig.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-foreground/65 hover:text-electric-primary transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 text-foreground/65 hover:text-electric-primary transition-colors duration-200 relative after:absolute after:inset-x-0 after:top-1/2 after:h-[44px] after:-translate-y-1/2 after:content-['']"
               >
                 <Github className="w-4 h-4" aria-hidden="true" />
                 <span>GitHub</span>
               </a>
-              <span>{siteConfig.tagline}</span>
+              <a
+                href={siteConfig.creditUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground/65 hover:text-electric-primary transition-colors duration-200 relative after:absolute after:inset-x-0 after:top-1/2 after:h-[44px] after:-translate-y-1/2 after:content-['']"
+              >
+                {siteConfig.tagline}
+              </a>
             </div>
           </div>
         </div>

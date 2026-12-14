@@ -18,7 +18,7 @@ const libraries = [
   { name: "shadcn / daisyUI", subtitle: "Composable UI kits" },
   { name: "MUI / Ant Design", subtitle: "Full ecosystems" },
 ]
-const agentText = `AGENT CONTEXT — DARKLUP
+const agentText = `AGENT CONTEXT: DARKLUP
 audience: humans + AI coding agents
 theme: dark, calm, accessible
 components: use documented primitives
@@ -55,7 +55,7 @@ export default function ComparePage() {
         <section className="pt-20 pb-16 sm:pt-28 sm:pb-24">
           <p className="text-[13px] text-electric-primary tracking-wide mb-7">The difference</p>
           <h1 className="max-w-[890px] text-[clamp(3.3rem,8vw,7rem)] font-semibold leading-[.99] tracking-[-.075em]">One system.<br /><span className="text-foreground/65">Two readers.</span></h1>
-          <p className="mt-8 max-w-[640px] text-lg sm:text-xl leading-relaxed text-foreground/65">Most UI libraries help people build interfaces. DarkLup is designed to communicate the same rules to people and AI coding agents — without making either guess.</p>
+          <p className="mt-8 max-w-[640px] text-lg sm:text-xl leading-relaxed text-foreground/65">Most UI libraries help people build interfaces. DarkLup is designed to communicate the same rules to people and AI coding agents, without making either guess.</p>
           <div className="mt-10 flex flex-wrap items-center gap-6 text-sm">
             <a href="#how-it-works" className="inline-flex items-center gap-2 bg-electric-primary text-on-electric font-semibold px-5 py-3 rounded-md hover:brightness-110 transition">See how it works <ArrowUpRight className="size-4" /></a>
             <a href="#compare" className="text-foreground/65 hover:text-foreground underline underline-offset-8 decoration-white/25">Compare libraries</a>
@@ -118,7 +118,7 @@ export default function ComparePage() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-foreground/10"><div className="mx-auto max-w-[1120px] px-5 sm:px-8 py-8 flex flex-wrap justify-between gap-4 text-xs text-foreground/65"><span>DarkLup — built for humans, readable by agents.</span><a className="hover:text-foreground" href="https://github.com/localwolfpackai/v0-darkloops" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></div></footer>
+      <footer className="border-t border-foreground/10"><div className="mx-auto max-w-[1120px] px-5 sm:px-8 py-8 flex flex-wrap justify-between gap-4 text-xs text-foreground/65"><span>DarkLup: built for humans, readable by agents.</span><a className="hover:text-foreground" href="https://github.com/localwolfpackai/v0-darkloops" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></div></footer>
     </div>
   )
 }

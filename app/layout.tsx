@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { siteUrl } from "@/lib/site"
 import "./globals.css"
 
-const title = "DarkLup Design System — Calm, Accessible UI Components"
+const title = "DarkLup Design System: Calm, Accessible UI Components"
 const description =
   "A calm, accessible dark design system built for humans and readable by AI agents: tokens, components, and agent context in one place."
 
