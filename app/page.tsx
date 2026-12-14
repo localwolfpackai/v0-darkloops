@@ -99,7 +99,14 @@ export default function HomePage() {
                 <Github className="w-4 h-4" aria-hidden="true" />
                 <span>GitHub</span>
               </a>
-              <span>{siteConfig.tagline}</span>
+              <a
+                href={siteConfig.creditUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground/65 hover:text-electric-primary transition-colors duration-200"
+              >
+                {siteConfig.tagline}
+              </a>
             </div>
           </div>
         </div>
