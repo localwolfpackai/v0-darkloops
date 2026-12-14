@@ -70,7 +70,6 @@ Visual checks were done in both themes at 1192px and 390px wide. To force a them
 | `public/logos/logo-primary.svg`, `logo-secondary.svg` | Logo files shown on the getting-started page | `app/getting-started/page.tsx` |
 | `public/images/screenshot-web.svg`, `screenshot-mobile.svg` | Screenshot placeholders on the getting-started page | `app/getting-started/page.tsx` |
 | `design/*.png` | README screenshots and earlier design snapshots | `README.md`, [`design/README.md`](design/README.md) |
-| `public/og-image.png`, `public/placeholder*` | Leftovers from the v0 starter, not referenced anywhere | Safe to delete |
 
 ## Reusing this in another project
 
@@ -114,7 +113,7 @@ Vercel deploys on every push to `main`. Work on a branch, open a PR, and merge o
 
 - **Dependencies:** updated by hand. Look about once a month, or when v0 pushes a change that needs one. There is no Dependabot on purpose: fewer bots opening PRs.
 - **Generated files:** `pnpm-lock.yaml` (from `pnpm install`), the README screenshots in `design/live-*.png` (retake them to the spec in [PROJECT_STANDARD.md](PROJECT_STANDARD.md) when the first screen changes), and `components/ui/` (started from shadcn and edited since, so don't regenerate it over the top).
-- **Not maintained, on purpose:** `public/og-image.png` and `public/placeholder*` (v0 leftovers, unused), `design/` snapshots other than the two README screenshots, and the Next.js 16 upgrade (see Known gaps).
+- **Not maintained, on purpose:** `design/` snapshots other than the two README screenshots, and the Next.js 16 upgrade (see Known gaps).
 
 ## Known gaps
 
