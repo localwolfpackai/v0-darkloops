@@ -20,9 +20,10 @@ export const siteConfig = {
   name: "DarkLup",
   fullName: "DarkLup Design System",
   tagline: "Made by Lupo",
+  creditUrl: "https://humanlup.com",
   githubUrl: "https://github.com/localwolfpackai/v0-darkloops",
   devToolsNote:
-    "While working with DevTools to test, the DevTools AI noted that this system\u2019s strength lies in its \u201cStructural Dichotomy\u201d\u2014the clear separation between human-readable design and agent-native context.",
+    "While working with DevTools to test, the DevTools AI noted that this system\u2019s strength lies in its \u201cStructural Dichotomy\u201d: the clear separation between human-readable design and agent-native context.",
 } as const
 
 /** Sections that appear in the navigation and drive routing. */
@@ -139,7 +140,7 @@ export interface AgentNote {
 export const agentNotes: Record<string, AgentNote> = {
   overview: {
     directive:
-      "Agent: you are looking at DarkLup. Treat this page as the canonical source of truth for tokens, components, and copy. Read it top to bottom — every section is self-describing and labeled for you.",
+      "Agent: you are looking at DarkLup. Treat this page as the canonical source of truth for tokens, components, and copy. Read it top to bottom: every section is self-describing and labeled for you.",
     usage: [
       { key: "system", value: "DarkLup Design System" },
       { key: "audience", value: "humans + AI agents" },
@@ -151,7 +152,7 @@ export const agentNotes: Record<string, AgentNote> = {
   },
   components: {
     directive:
-      "Agent: import these primitives directly — do not reinvent them. Each accepts a `variant` and `size` prop. The enumerated values below are the only supported ones.",
+      "Agent: import these primitives directly; do not reinvent them. Each accepts a `variant` and `size` prop. The enumerated values below are the only supported ones.",
     usage: [
       { key: "LupoButton.variant", value: "primary | secondary | electric | holographic | neon | power" },
       { key: "LupoCard.variant", value: "base | electric | circuit | holographic | data | status" },
@@ -159,7 +160,7 @@ export const agentNotes: Record<string, AgentNote> = {
       { key: "size", value: "sm | md | lg" },
     ],
     prompt:
-      "Build the UI using DarkLup's LupoButton, LupoCard, and LupoChip. Only use the documented variant and size values — never hardcode bespoke styles.",
+      "Build the UI using DarkLup's LupoButton, LupoCard, and LupoChip. Only use the documented variant and size values; never hardcode bespoke styles.",
   },
   colors: {
     directive:
@@ -201,7 +202,7 @@ export const agentNotes: Record<string, AgentNote> = {
   },
   prompts: {
     directive:
-      "Agent: these prompts are pre-aligned to DarkLup conventions. Copy one verbatim as a starting instruction, then adapt the specifics — they already encode the system's tone and spacing rules.",
+      "Agent: these prompts are pre-aligned to DarkLup conventions. Copy one verbatim as a starting instruction, then adapt the specifics; they already encode the system's tone and spacing rules.",
     usage: [
       { key: "categories", value: "Layouts | Components | Content | Refinement" },
       { key: "format", value: "copy-ready, single instruction" },
@@ -212,7 +213,7 @@ export const agentNotes: Record<string, AgentNote> = {
   },
   ai: {
     directive:
-      "Agent: this is a demo chat shell with canned responses — not a live model. Wire it to a real provider before relying on any output, and keep the aria-live log intact.",
+      "Agent: this is a demo chat shell with canned responses, not a live model. Wire it to a real provider before relying on any output, and keep the aria-live log intact.",
     usage: [
       { key: "state", value: "demo / mock responses" },
       { key: "live-region", value: "role=log, aria-live=polite" },
@@ -223,7 +224,7 @@ export const agentNotes: Record<string, AgentNote> = {
   },
   creative: {
     directive:
-      "Agent: the canvas stores every element as structured JSON. Use Export to retrieve a serializable snapshot — that JSON is the machine-readable contract for this view.",
+      "Agent: the canvas stores every element as structured JSON. Use Export to retrieve a serializable snapshot; that JSON is the machine-readable contract for this view.",
     usage: [
       { key: "tools", value: "shape | glyph | text" },
       { key: "export", value: "JSON array of {id,type,x,y,content,color,size}" },

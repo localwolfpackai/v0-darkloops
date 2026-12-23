@@ -104,7 +104,7 @@ export function HeroSection({ onSectionChange }: HeroSectionProps) {
                     onSectionChange?.(feature.section)
                   }
                 }}
-                aria-label={`${feature.title} — go to ${feature.section}`}
+                aria-label={`${feature.title}: go to ${feature.section}`}
               />
             )
           })}
